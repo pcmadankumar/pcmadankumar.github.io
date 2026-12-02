@@ -168,6 +168,12 @@
 
   <!-- ===== Blog Posts ===== -->
   <url>
+    <loc>https://pcmadankumar.github.io/blog/posts/the-supermarket-is-a-business-school.html</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://pcmadankumar.github.io/blog/posts/prototyping-the-future-yossi-matias.html</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>yearly</changefreq>

@@ -1,5 +1,21 @@
 [
   {
+    "id": "the-supermarket-is-a-business-school",
+    "title": "The Supermarket Is a Business School",
+    "date": "2026-11-25",
+    "excerpt": "Eight products for one need, a ghee company selling snacks, store brands competing with the brands on their own shelves, and giants buying young brands. What one supermarket shelf teaches students planning a BBA, an MBA or a startup, plus a ten-minute shelf audit to try.",
+    "tags": [
+      "Pick, Learn and Share",
+      "Career Counselling",
+      "Industry Insights",
+      "Students"
+    ],
+    "readTime": 6,
+    "image": "assets/blog/the-supermarket-is-a-business-school/hero.jpg",
+    "file": "posts/the-supermarket-is-a-business-school.html",
+    "category": "futurepathways"
+  },
+  {
     "id": "prototyping-the-future-yossi-matias",
     "title": "Prototyping the Future: Why AI Gives Every Researcher a Lab of Their Own",
     "date": "2026-11-14",
