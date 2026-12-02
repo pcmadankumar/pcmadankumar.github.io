@@ -558,8 +558,11 @@
 .share-btn.linkedin  { border-color: rgba(10,102,194,0.4); }
 .share-btn.linkedin:hover  { background: #0A66C2; border-color: #0A66C2; color: #fff; }
 
-.share-btn.twitter   { border-color: rgba(0,0,0,0.6); }
-.share-btn.twitter:hover   { background: #000; border-color: #000; color: #fff; }
+/* X's brand colour is black, which vanished on the dark theme: light grey border there, black on light */
+.share-btn.twitter   { border-color: rgba(255,255,255,0.35); }
+.share-btn.twitter:hover   { background: #000; border-color: rgba(255,255,255,0.6); color: #fff; }
+:root[data-theme="light"] .share-btn.twitter { border-color: rgba(0,0,0,0.6); }
+:root[data-theme="light"] .share-btn.twitter:hover { border-color: #000; }
 
 .share-btn.facebook  { border-color: rgba(24,119,242,0.4); }
 .share-btn.facebook:hover  { background: #1877F2; border-color: #1877F2; color: #fff; }
