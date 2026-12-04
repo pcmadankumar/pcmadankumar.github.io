@@ -17,7 +17,7 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '.ck-dialog{width:min(520px,92vw);border:1px solid var(--color-border,#333);border-radius:16px;padding:0;' +
+    '.ck-dialog{margin:auto;width:min(520px,92vw);border:1px solid var(--color-border,#333);border-radius:16px;padding:0;' +
     'background:var(--color-surface,#121212);color:var(--color-white,#f5f5f5);box-shadow:0 24px 70px rgba(0,0,0,.55)}' +
     '.ck-dialog::backdrop{background:rgba(5,5,5,.75)}' +
     '.ck-body{padding:26px 26px 22px;font-size:.95rem;line-height:1.6}' +
