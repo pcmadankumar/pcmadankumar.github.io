@@ -574,6 +574,11 @@
 .share-btn.copylink:hover  { background: rgba(201,168,76,0.1); border-color: var(--color-gold); }
 .share-btn.copylink.copied { border-color: #22c55e; color: #22c55e; }
 
+/* Instagram (9 Dec 2026): opens the phone's share menu, or copies the link on a computer */
+.share-btn.instagram  { border-color: rgba(225,48,108,0.45); }
+.share-btn.instagram:hover  { background: linear-gradient(45deg, #f09433, #dc2743 50%, #bc1888); border-color: #dc2743; color: #fff; }
+.share-btn.instagram.copied { border-color: #22c55e; color: #22c55e; background: none; }
+
 /* RSS (9 Dec 2026): post share bar and the Blog page heading */
 .share-btn.rss  { border-color: rgba(238,128,44,0.5); color: #ee802c; text-decoration: none; }
 .share-btn.rss:hover  { background: #ee802c; border-color: #ee802c; color: #fff; }

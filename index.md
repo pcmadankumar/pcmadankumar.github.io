@@ -6,7 +6,8 @@
 **Email:** pcmadankumar@gmail.com  
 **LinkedIn:** https://www.linkedin.com/in/madankumarpc  
 **GitHub:** https://github.com/pcmadankumar  
-**Linktree:** https://linktr.ee/pcmadankumar  
+**Instagram:** https://www.instagram.com/pcmadankumar/  
+**Links:** https://pcmadankumar.github.io/links.html  
 
 ---
 
@@ -461,7 +462,8 @@ Get in touch for Cambridge programme consultation, career guidance, EdTech partn
 - **Email:** pcmadankumar@gmail.com
 - **LinkedIn:** https://www.linkedin.com/in/madankumarpc
 - **GitHub:** https://github.com/pcmadankumar
-- **Linktree:** https://linktr.ee/pcmadankumar
+- **Instagram:** https://www.instagram.com/pcmadankumar/
+- **Links:** https://pcmadankumar.github.io/links.html
 - **Location:** Tamil Nadu, India
 
 ---

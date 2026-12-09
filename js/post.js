@@ -47,3 +47,32 @@ function copyPostLink() {
     btn.textContent = 'Copy failed';
   });
 }
+
+/* Instagram (9 Dec 2026). Instagram has no web share link, so on a phone this opens
+   the phone's share menu (Instagram DM or Story is one of the choices); on a computer
+   it copies the link for the reader to paste into Instagram. */
+function shareToInstagram() {
+  var btn = document.getElementById('share-instagram');
+  var canon = document.querySelector('link[rel="canonical"]');
+  var link = canon ? canon.href : window.location.href;
+  var title = (document.querySelector('.post-title') || {}).textContent || document.title;
+  var phone = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  if (phone && navigator.share) {
+    navigator.share({ title: title, text: title, url: link }).catch(function () {});
+    return;
+  }
+  function done(msg) {
+    btn.classList.add('copied');
+    btn.innerHTML = '<i class="fa-solid fa-check"></i> ' + msg;
+    setTimeout(function () {
+      btn.classList.remove('copied');
+      btn.innerHTML = '<i class="fa-brands fa-instagram"></i> Instagram';
+    }, 3500);
+  }
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(link).then(function () { done('Link copied. Paste it in Instagram'); },
+      function () { done('Copy this page link to share'); });
+  } else {
+    done('Copy this page link to share');
+  }
+}
