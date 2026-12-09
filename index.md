@@ -295,6 +295,12 @@ Lifelong Learning · Learning Standards · Life Skills · Sketch Noting · Criti
 
 ### Teacher Professional Development Projects
 
+#### TLRI — Free Teacher Resources Website
+**Tech / focus:** Astro, TypeScript, Tailwind CSS, GitHub Actions, GitHub Pages, Pagefind | **Period:** 2026 – Present | **Status:** live  
+**Link:** https://tlri-site.github.io/  
+
+The website of TIPS Learning and Research Institute (TLRI), the teacher training wing where I am Future Pathways Head and a trainer. I built it and look after it: curriculum hubs for CBSE, Cambridge, IB PYP and Early Years teachers, 60+ free recorded sessions in six themes that load from YouTube only when played, 40+ posts for teachers, a resource library, events, training courses and school partnerships, full-text search and an RSS feed. Static and built from free tools, with simple routines so the team can add posts, recordings and resources. More about TLRI .
+
 #### Professional Development Analytics & the Six-Pillar Framework
 **Tech / focus:** Training Analytics, NPS & Confidence Model, Six-Pillar Framework, Impact Reporting, Newsletter | **Period:** 2025 – Present | **Status:** updated periodically  
 

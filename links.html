@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0d0d0d">
   <meta name="author" content="Madan Kumar PC">
-  <meta name="description" content="All of Madan Kumar PC's links in one place: free university and career guides, coming deadlines, Cambridge teacher kits, Windows apps (Drishti, Shruti), three LinkedIn newsletters, RSS feeds and ways to get in touch.">
+  <meta name="description" content="All of Madan Kumar PC's links in one place: free university and career guides, coming deadlines, free teacher resources (TLRI), Cambridge teacher kits, Windows apps (Drishti, Shruti), three LinkedIn newsletters, RSS feeds and ways to get in touch.">
   <link rel="canonical" href="https://pcmadankumar.github.io/links.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Madan Kumar PC">
@@ -68,6 +68,12 @@
       transition: transform .2s, box-shadow .2s; }
     .lk-feature:hover, .lk-feature:focus-visible { transform: translateY(-2px); box-shadow: 0 18px 50px -18px rgba(94,231,255,.45); }
     .lk-feature img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; }
+    .lk-feature--tlri { margin: 0 0 12px;
+      background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+                  linear-gradient(120deg, #2e6fa0, #e2763a 55%, #a5c94d) border-box; }
+    .lk-feature--tlri:hover, .lk-feature--tlri:focus-visible { box-shadow: 0 18px 50px -18px rgba(226,118,58,.45); }
+    .lk-feature--tlri .lk-kicker { color: var(--color-gold); }
+    .lk-feature--tlri .lk-cta { background: linear-gradient(90deg, #f0d68a, #e2a06a); }
     .lk-feature-body { display: block; padding: 14px 18px 18px; }
     .lk-kicker { font-family: 'JetBrains Mono', monospace; font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--cyan-acc); }
     .lk-feature-title { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; font-weight: 700; margin: 4px 0 4px; }
@@ -223,6 +229,15 @@
 
     <section class="lk-section lk-teachers lk-in" aria-labelledby="lk-teachers">
       <h2 id="lk-teachers">For teachers and schools</h2>
+      <a class="lk-feature lk-feature--tlri" href="https://tlri-site.github.io/" target="_blank" rel="noopener" data-goatcounter-click="links/tlri" data-goatcounter-title="Links: TLRI">
+        <picture><source type="image/webp" srcset="images/tlri/tlri-banner.webp"><img src="images/tlri/tlri-banner.jpg" alt="" width="1200" height="630" loading="lazy"></picture>
+        <span class="lk-feature-body">
+          <span class="lk-kicker">Free · For teachers</span>
+          <span class="lk-feature-title">TLRI</span>
+          <span class="lk-feature-sub">Free resources and recorded sessions for CBSE, Cambridge, IB PYP and Early Years teachers, from TIPS Learning and Research Institute.</span>
+          <span class="lk-cta">Explore TLRI <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </span>
+      </a>
       <ul class="lk-kits">
         <li><a class="lk-kit" href="cambridge-0478-computer-science.html" data-goatcounter-click="links/kit-0478" data-goatcounter-title="Links: Kit 0478">
           <span class="lk-ico"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></span>

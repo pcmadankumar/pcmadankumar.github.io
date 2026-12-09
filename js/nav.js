@@ -54,6 +54,7 @@
             '<li><a href="' + p + '/certifications.html"' + a('certifications.html') + '>Certifications</a></li>' +
             '<li><a href="' + p + '/work_projects.html"' + a('work_projects.html') + '>Work Projects</a></li>' +
             '<li><a href="' + p + '/future-pathways.html"' + a('future-pathways.html') + '>Future Pathways</a></li>' +
+            '<li><a href="' + p + '/tlri.html"' + a('tlri.html') + '>TLRI</a></li>' +
             '<li><a href="' + p + '/testimonials.html"' + a('testimonials.html') + '>Testimonials</a></li>' +
           '</ul>' +
         '</li>' +
@@ -66,7 +67,13 @@
         '</li>' +
         '<li><a href="' + p + '/blog/index.html"' + (onBlog ? ' class="nav-active"' : '') + '>Blog</a></li>' +
         '<li><a href="' + p + '/resources.html"' + a('resources.html') + '>Resources</a></li>' +
-        '<li><a href="https://futurepathways.github.io/" class="nav-sister" target="_blank" rel="noopener">Future Pathways <i class="fa-solid fa-arrow-up-right-from-square nav-ext-icon" aria-hidden="true"></i></a></li>' +
+        '<li class="nav-dropdown nav-sites">' +
+          '<a href="#" class="nav-dropdown-toggle nav-sister">My Sites <i class="fa-solid fa-chevron-down nav-chevron"></i></a>' +
+          '<ul class="nav-dropdown-menu">' +
+            '<li><a href="https://futurepathways.github.io/" target="_blank" rel="noopener">Future Pathways <i class="fa-solid fa-arrow-up-right-from-square nav-ext-icon" aria-hidden="true"></i><span class="nav-sub">For students and parents</span></a></li>' +
+            '<li><a href="https://tlri-site.github.io/" target="_blank" rel="noopener">TLRI <i class="fa-solid fa-arrow-up-right-from-square nav-ext-icon" aria-hidden="true"></i><span class="nav-sub">For teachers</span></a></li>' +
+          '</ul>' +
+        '</li>' +
         '<li><a href="' + p + '/work-with-me.html"' + a('work-with-me.html') + '>Work with Me</a></li>' +
         '<li><a href="' + p + '/contact.html"' + a('contact.html') + '>Contact</a></li>' +
       '</ul>' +

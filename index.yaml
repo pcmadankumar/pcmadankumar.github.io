@@ -373,6 +373,13 @@ certifications:
       date: October 2023
 
 projects:
+  - name: "TLRI — Free Teacher Resources Website"
+    category: "Teacher Professional Development Projects"
+    period: "2026 – Present"
+    status: ["Status: live"]
+    tech: ["Astro", "TypeScript", "Tailwind CSS", "GitHub Actions", "GitHub Pages", "Pagefind"]
+    url: "https://tlri-site.github.io/"
+    description: "The website of TIPS Learning and Research Institute (TLRI), the teacher training wing where I am Future Pathways Head and a trainer. I built it and look after it: curriculum hubs for CBSE, Cambridge, IB PYP and Early Years teachers, 60+ free recorded sessions in six themes that load from YouTube only when played, 40+ posts for teachers, a resource library, events, training courses and school partnerships, full-text search and an RSS feed. Static and built from free tools, with simple routines so the team can add posts, recordings and resources. More about TLRI ."
   - name: "Professional Development Analytics & the Six-Pillar Framework"
     category: "Teacher Professional Development Projects"
     period: "2025 – Present"

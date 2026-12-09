@@ -1,6 +1,6 @@
 # llms.txt — Madan Kumar PC | Portfolio
 # https://pcmadankumar.github.io
-# Last updated: 2026-11-15
+# Last updated: 2026-12-09
 
 ## About This Site
 
@@ -151,6 +151,11 @@ Source: https://pcmadankumar.github.io/work_projects.html
 
 ### Teacher Professional Development Projects
 
+TLRI — Free Teacher Resources Website (live; 2026 – Present)
+  The website of TIPS Learning and Research Institute (TLRI), the teacher training wing where I am Future Pathways Head and a trainer. I built it and look after it: curriculum hubs for CBSE, Cambridge, IB PYP and Early Years teachers, 60+ free recorded sessions in six themes that load from YouTube only when played, 40+ posts for teachers, a resource library, events, training courses and school partnerships, full-text search and an RSS feed. Static and built from free tools, with simple routines so the team can add posts, recordings and resources. More about TLRI .
+  Tech / focus: Astro, TypeScript, Tailwind CSS, GitHub Actions, GitHub Pages, Pagefind.
+  Link: https://tlri-site.github.io/
+
 Professional Development Analytics & the Six-Pillar Framework (updated periodically; 2025 – Present)
   The data layer behind a four-campus teacher-training programme. Each cycle: training-hours dashboards per campus and section, honour rolls extracted from the school information system, a six-pillar classification of about 1,000 external trainings with the portals behind each, and a post-session impact model that pairs before-and-after confidence with Net Promoter Score to rank sessions. Co-authored the six-pillar professional development framework that moved appraisal from three "buckets" to six measurable pillars, and the trainer benefit policy that rewards teachers who learn 50+ hours and deliver 4–6. Findings are published in a monthly training newsletter, where I am part of the editing and design team.
   Detailed presentation with activities, prepared and updated periodically.
@@ -292,6 +297,13 @@ parents. The student and parent guides on this blog are also published there, an
 canonical link to its Future Pathways copy. The blog is organised in three categories: Future Pathways, Training,
 and Mindset & Productivity.
 
+## TLRI (separate site)
+
+TLRI — https://tlri-site.github.io/ — is the website of TIPS Learning and Research Institute, the teacher training
+wing of The Indian Public School, Erode. It offers free posts, recorded sessions and resources for CBSE, Cambridge,
+IB PYP and Early Years teachers. Madan Kumar PC built the website and looks after it, and is TLRI's Future Pathways
+Head and a trainer. Future Pathways is for students and parents; TLRI is for teachers.
+
 ## Site Pages
 
 | Page | URL | Description |
@@ -307,6 +319,7 @@ and Mindset & Productivity.
 | Training | https://pcmadankumar.github.io/training/index.html | Training for schools and teachers: signature workshops, who it is for, how it works |
 | Trainings Delivered | https://pcmadankumar.github.io/training/delivered.html | Trainings delivered: audience, participants, dates |
 | Future Pathways | https://pcmadankumar.github.io/future-pathways.html | The student and parent guidance site Madan built and runs: https://futurepathways.github.io/ |
+| TLRI | https://pcmadankumar.github.io/tlri.html | The free teacher resources website Madan built and looks after: https://tlri-site.github.io/ |
 | Work with Me | https://pcmadankumar.github.io/work-with-me.html | Services, signature workshops, FAQ |
 | Resources | https://pcmadankumar.github.io/resources.html | Cambridge teaching packs |
 | Contact | https://pcmadankumar.github.io/contact.html | Contact details and form |
