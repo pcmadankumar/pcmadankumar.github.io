@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0d0d0d">
   <meta name="author" content="Madan Kumar PC">
-  <meta name="description" content="All of Madan Kumar PC's links in one place: three LinkedIn newsletters, free university and career guides, Windows apps (Drishti, Shruti), Cambridge teacher kits, and ways to get in touch.">
+  <meta name="description" content="All of Madan Kumar PC's links in one place: free university and career guides, coming deadlines, Cambridge teacher kits, Windows apps (Drishti, Shruti), three LinkedIn newsletters, RSS feeds and ways to get in touch.">
   <link rel="canonical" href="https://pcmadankumar.github.io/links.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Madan Kumar PC">
@@ -23,6 +23,8 @@
   <meta name="twitter:description" content="Free guides, apps, teacher kits and contact, all in one place.">
   <meta name="twitter:image" content="https://pcmadankumar.github.io/assets/og-image.jpg">
   <title>Links | Madan Kumar PC</title>
+  <link rel="alternate" type="application/rss+xml" title="Madan Kumar PC: Blog" href="https://pcmadankumar.github.io/blog/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Future Pathways: all posts" href="https://futurepathways.github.io/rss.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -31,67 +33,178 @@
   <link rel="stylesheet" href="css/icons.css">
   <link rel="stylesheet" href="css/theme.css">
   <style>
-    /* Link-in-bio page: one narrow column, big tap targets, no site menu. */
-    body.lk { min-height: 100vh; display: flex; justify-content: center; padding: 40px 18px 56px; }
+    /* Link-in-bio page (redesigned 9 Dec 2026): grouped by visitor, featured card first,
+       one accent colour per group, no site menu. */
+    body.lk {
+      --acc: var(--color-gold);
+      --cyan-acc: #5ee7ff; --violet-acc: #a78bfa; --rss: #ee802c;
+      min-height: 100vh; display: flex; justify-content: center; padding: 36px 16px 56px;
+      background:
+        radial-gradient(600px 380px at 15% -5%, rgba(94,231,255,.10), transparent 70%),
+        radial-gradient(560px 420px at 95% 8%, rgba(167,139,250,.12), transparent 70%),
+        radial-gradient(700px 500px at 50% 105%, rgba(212,178,90,.08), transparent 70%),
+        var(--color-bg);
+    }
+    :root[data-theme="light"] body.lk { --cyan-acc: #0e7490; --violet-acc: #6d28d9; --rss: #b45309; }
     .lk-wrap { width: 100%; max-width: 560px; }
-    .lk-head { text-align: center; margin-bottom: 30px; }
-    .lk-photo { display: block; margin: 0 auto; width: 104px; height: 104px; border-radius: 50%; object-fit: cover; border: 2px solid var(--color-gold); }
-    .lk-name { font-family: 'Space Grotesk', sans-serif; font-size: 1.7rem; margin: 14px 0 4px; color: var(--color-white); }
-    .lk-role { color: var(--color-muted); font-size: .95rem; line-height: 1.5; margin: 0 auto; max-width: 420px; }
-    .lk-section { margin-top: 26px; }
-    .lk-section h2 { font-family: 'JetBrains Mono', monospace; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
-      color: var(--color-gold); margin: 0 0 10px; font-weight: 600; }
+
+    /* Header */
+    .lk-head { text-align: center; }
+    .lk-photo { display: block; margin: 0 auto; width: 104px; height: 104px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--color-gold); box-shadow: 0 0 0 6px rgba(212,178,90,.10), 0 12px 40px -12px rgba(212,178,90,.45); }
+    .lk-name { font-family: 'Space Grotesk', sans-serif; font-size: 1.75rem; margin: 14px 0 6px; color: var(--color-white); letter-spacing: -.01em; }
+    .lk-role { color: var(--color-muted); font-size: .95rem; line-height: 1.5; margin: 0 auto; max-width: 430px; }
+    .lk-social { display: flex; justify-content: center; gap: 10px; margin-top: 16px; padding: 0; list-style: none; }
+    .lk-social a { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+      border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-white);
+      font-size: 1.05rem; transition: border-color .2s, color .2s, transform .2s; }
+    .lk-social a:hover, .lk-social a:focus-visible { border-color: var(--color-gold); color: var(--color-gold); transform: translateY(-2px); }
+
+    /* Featured card */
+    .lk-feature { display: block; margin-top: 26px; border-radius: 18px; overflow: hidden; text-decoration: none; color: var(--color-white);
+      border: 1px solid transparent;
+      background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+                  linear-gradient(120deg, #5ee7ff, #a78bfa 55%, #f0d68a) border-box;
+      transition: transform .2s, box-shadow .2s; }
+    .lk-feature:hover, .lk-feature:focus-visible { transform: translateY(-2px); box-shadow: 0 18px 50px -18px rgba(94,231,255,.45); }
+    .lk-feature img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; }
+    .lk-feature-body { display: block; padding: 14px 18px 18px; }
+    .lk-kicker { font-family: 'JetBrains Mono', monospace; font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--cyan-acc); }
+    .lk-feature-title { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; font-weight: 700; margin: 4px 0 4px; }
+    .lk-feature-sub { display: block; color: var(--color-muted); font-size: .9rem; line-height: 1.45; }
+    .lk-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 8px 14px; border-radius: 999px;
+      background: linear-gradient(90deg, #5ee7ff, #a78bfa); color: #07080b; font-weight: 600; font-size: .88rem; }
+
+    /* Coming up (filled from Future Pathways; hidden if it cannot load) */
+    .lk-dates { margin-top: 14px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--color-border); background: var(--color-surface); }
+    .lk-dates[hidden] { display: none; }
+    .lk-dates-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+    .lk-dates-head span { font-family: 'JetBrains Mono', monospace; font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--cyan-acc); }
+    .lk-dates-head a { font-size: .8rem; color: var(--color-muted); }
+    .lk-dates ul { list-style: none; margin: 0; padding: 0; }
+    .lk-dates li + li { border-top: 1px solid var(--color-border); }
+    .lk-dates li a { display: flex; align-items: center; gap: 12px; padding: 8px 0; color: var(--color-white); text-decoration: none; font-size: .9rem; line-height: 1.35; }
+    .lk-dates li a:hover .lk-date-title { text-decoration: underline; text-decoration-color: var(--cyan-acc); }
+    .lk-date-pill { flex: 0 0 auto; min-width: 58px; text-align: center; padding: 4px 8px; border-radius: 8px;
+      background: rgba(94,231,255,.12); color: var(--cyan-acc); font-family: 'JetBrains Mono', monospace; font-size: .74rem; font-weight: 600; }
+
+    /* Groups */
+    .lk-section { margin-top: 30px; }
+    .lk-section h2 { display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: .72rem; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--acc); margin: 0 0 10px; font-weight: 600; }
+    .lk-section h2::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--acc), transparent); opacity: .45; }
+    .lk-students { --acc: var(--cyan-acc); }
+    .lk-teachers { --acc: var(--color-gold); }
+    .lk-apps     { --acc: var(--violet-acc); }
+    .lk-follow   { --acc: var(--violet-acc); }
     .lk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-    .lk-link { display: flex; align-items: center; gap: 14px; padding: 14px 16px; min-height: 60px;
+    .lk-link { display: flex; align-items: center; gap: 14px; padding: 13px 16px; min-height: 58px; width: 100%;
       border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-surface);
-      color: var(--color-white); text-decoration: none; transition: border-color .2s, transform .2s; }
-    .lk-link:hover, .lk-link:focus-visible { border-color: var(--color-gold); transform: translateY(-1px); }
+      color: var(--color-white); text-decoration: none; text-align: left; font: inherit; cursor: pointer;
+      transition: border-color .2s, transform .2s; }
+    .lk-link:hover, .lk-link:focus-visible { border-color: var(--acc); transform: translateY(-1px); }
     .lk-ico { flex: 0 0 38px; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
-      background: rgba(212,178,90,.12); color: var(--color-gold); font-size: 1.05rem; overflow: hidden; }
+      background: color-mix(in srgb, var(--acc) 14%, transparent); color: var(--acc); font-size: 1.05rem; overflow: hidden; }
     .lk-ico img { width: 100%; height: 100%; object-fit: cover; }
     .lk-ico--light { background: #f3efe4; }
     .lk-text { display: flex; flex-direction: column; min-width: 0; }
     .lk-title { font-weight: 600; font-size: 1rem; line-height: 1.3; }
     .lk-sub { color: var(--color-muted); font-size: .85rem; line-height: 1.4; margin-top: 2px; }
     .lk-arrow { margin-left: auto; color: var(--color-muted); font-size: .85rem; flex: 0 0 auto; }
+    .lk-pill { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; vertical-align: 1px;
+      font-family: 'JetBrains Mono', monospace; font-size: .62rem; letter-spacing: .08em; text-transform: uppercase;
+      background: color-mix(in srgb, var(--acc) 16%, transparent); color: var(--acc); }
+
+    /* Teacher kits: compact 2 x 2 grid */
+    .lk-kits { list-style: none; margin: 0 0 10px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .lk-kit { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 13px 14px; border-radius: 14px;
+      border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-white); text-decoration: none;
+      transition: border-color .2s, transform .2s; }
+    .lk-kit:hover, .lk-kit:focus-visible { border-color: var(--acc); transform: translateY(-1px); }
+    .lk-kit .lk-ico { width: 32px; height: 32px; flex-basis: 32px; font-size: .95rem; }
+    .lk-kit-code { font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--acc); letter-spacing: .04em; }
+    .lk-kit-name { font-weight: 600; font-size: .92rem; line-height: 1.3; }
+    .lk-kit-sub { color: var(--color-muted); font-size: .78rem; line-height: 1.4; }
+    .lk-kit .lk-pill { margin: auto 0 0; align-self: flex-start; }
+    .lk-kit .lk-ico--app { width: 38px; height: 38px; flex-basis: 38px; }
+
+    /* Follow: compact rows inside one box */
+    .lk-box { border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-surface); overflow: hidden; }
+    .lk-box + .lk-box, .lk-list + .lk-box { margin-top: 10px; }
+    .lk-box-head { padding: 10px 16px 0; font-size: .8rem; color: var(--color-muted); }
+    .lk-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 16px; border: 0; background: none;
+      color: var(--color-white); text-decoration: none; text-align: left; font: inherit; cursor: pointer; }
+    .lk-row + .lk-row { border-top: 1px solid var(--color-border); }
+    .lk-row:hover .lk-row-title, .lk-row:focus-visible .lk-row-title { color: var(--acc); }
+    .lk-row .lk-ico { width: 32px; height: 32px; flex-basis: 32px; font-size: .9rem; }
+    .lk-row-title { font-weight: 600; font-size: .94rem; line-height: 1.3; transition: color .2s; }
+    .lk-row-sub { display: block; color: var(--color-muted); font-size: .8rem; line-height: 1.35; font-weight: 400; }
+    .lk-row-act { margin-left: auto; flex: 0 0 auto; font-size: .74rem; color: var(--color-muted); display: inline-flex; align-items: center; gap: 6px; }
+    .lk-rss .lk-ico { background: color-mix(in srgb, var(--rss) 15%, transparent); color: var(--rss); }
+    .lk-rss .lk-row-act { color: var(--rss); }
+    .lk-rss.is-copied .lk-row-act { color: #22c55e; }
+
+    /* RSS guide */
+    .lk-guide { border-top: 1px solid var(--color-border); }
+    .lk-guide summary { padding: 11px 16px; cursor: pointer; font-size: .85rem; color: var(--rss); list-style: none; display: flex; align-items: center; gap: 8px; }
+    .lk-guide summary::-webkit-details-marker { display: none; }
+    .lk-guide summary .fa-chevron-down { margin-left: auto; transition: transform .2s; font-size: .75rem; }
+    .lk-guide[open] summary .fa-chevron-down { transform: rotate(180deg); }
+    .lk-guide-body { padding: 0 16px 14px; font-size: .86rem; line-height: 1.55; color: var(--color-muted); }
+    .lk-guide-body p { margin: 0 0 8px; }
+    .lk-guide-body ol { margin: 0 0 8px; padding-left: 1.2em; }
+    .lk-guide-body li { margin-bottom: 4px; }
+    .lk-guide-body strong { color: var(--color-white); font-weight: 600; }
+    .lk-guide-body a { color: var(--rss); }
+
     .lk-foot { text-align: center; margin-top: 34px; font-size: .85rem; color: var(--color-muted); }
     .lk-foot a { color: var(--color-muted); }
-    @media (prefers-reduced-motion: reduce) { .lk-link { transition: none; } .lk-link:hover { transform: none; } }
+
+    /* Gentle entrance */
+    html.js .lk-in { opacity: 0; transform: translateY(10px); animation: lk-in .5s ease forwards; }
+    html.js .lk-in:nth-child(2) { animation-delay: .06s; } html.js .lk-in:nth-child(3) { animation-delay: .12s; }
+    html.js .lk-in:nth-child(4) { animation-delay: .18s; } html.js .lk-in:nth-child(5) { animation-delay: .24s; }
+    html.js .lk-in:nth-child(n+6) { animation-delay: .3s; }
+    @keyframes lk-in { to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      html.js .lk-in { animation: none; opacity: 1; transform: none; }
+      .lk-link, .lk-kit, .lk-feature, .lk-social a { transition: none; }
+      .lk-link:hover, .lk-kit:hover, .lk-feature:hover, .lk-social a:hover { transform: none; }
+    }
   </style>
 </head>
 <body class="lk">
   <main class="lk-wrap">
-    <header class="lk-head">
+    <header class="lk-head lk-in">
       <img class="lk-photo" src="assets/profile.jpg" alt="Madan Kumar PC" width="104" height="104">
       <h1 class="lk-name">Madan Kumar PC</h1>
       <p class="lk-role">Cambridge Programme Coordinator, career and university counsellor, and builder of small tools for teachers and students.</p>
+      <ul class="lk-social" aria-label="Elsewhere">
+        <li><a href="https://www.linkedin.com/in/madankumarpc" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn" data-goatcounter-click="links/linkedin" data-goatcounter-title="Links: LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></li>
+        <li><a href="contact.html" aria-label="Get in touch" title="Get in touch" data-goatcounter-click="links/contact" data-goatcounter-title="Links: Contact"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></li>
+        <li><a href="index.html" aria-label="My website" title="My website" data-goatcounter-click="links/home" data-goatcounter-title="Links: Website"><i class="fa-solid fa-globe" aria-hidden="true"></i></a></li>
+        <li><a href="blog/index.html" aria-label="Blog" title="Blog" data-goatcounter-click="links/blog-icon" data-goatcounter-title="Links: Blog icon"><i class="fa-solid fa-newspaper" aria-hidden="true"></i></a></li>
+      </ul>
     </header>
 
-    <section class="lk-section" aria-labelledby="lk-news">
-      <h2 id="lk-news">Newsletters on LinkedIn</h2>
-      <ul class="lk-list">
-        <li><a class="lk-link" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7534509816816226304" target="_blank" rel="noopener" data-goatcounter-click="links/newsletter-deadline-ahead" data-goatcounter-title="Links: Newsletter Deadline Ahead">
-          <span class="lk-ico"><i class="fa-solid fa-clock" aria-hidden="true"></i></span>
-          <span class="lk-text"><span class="lk-title">Future Pathways Deadline Ahead</span><span class="lk-sub">Before it closes: the application calendar. Subscribe on LinkedIn</span></span>
-          <i class="fa-solid fa-arrow-up-right-from-square lk-arrow" aria-hidden="true"></i></a></li>
-        <li><a class="lk-link" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7534509530978889728" target="_blank" rel="noopener" data-goatcounter-click="links/newsletter-opportunities" data-goatcounter-title="Links: Newsletter Opportunities">
-          <span class="lk-ico"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span>
-          <span class="lk-text"><span class="lk-title">Future Pathways: Opportunities</span><span class="lk-sub">Competitions, scholarships and programmes. Subscribe on LinkedIn</span></span>
-          <i class="fa-solid fa-arrow-up-right-from-square lk-arrow" aria-hidden="true"></i></a></li>
-        <li><a class="lk-link" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7319958128190443521" target="_blank" rel="noopener" data-goatcounter-click="links/newsletter-musings" data-goatcounter-title="Links: Newsletter Madan's musings">
-          <span class="lk-ico"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span>
-          <span class="lk-text"><span class="lk-title">Madan's musings</span><span class="lk-sub">Things that caught my eye and I wished to share. Subscribe on LinkedIn</span></span>
-          <i class="fa-solid fa-arrow-up-right-from-square lk-arrow" aria-hidden="true"></i></a></li>
-      </ul>
-    </section>
+    <a class="lk-feature lk-in" href="https://futurepathways.github.io/" target="_blank" rel="noopener" data-goatcounter-click="links/future-pathways" data-goatcounter-title="Links: Future Pathways">
+      <img src="https://futurepathways.github.io/images/preview-default.png" alt="" width="1200" height="630" loading="eager">
+      <span class="lk-feature-body">
+        <span class="lk-kicker">Start here · Free</span>
+        <span class="lk-feature-title">Future Pathways</span>
+        <span class="lk-feature-sub">Free guides to universities, careers, courses and deadlines, for students and parents in India.</span>
+        <span class="lk-cta">Explore the guides <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+      </span>
+    </a>
 
-    <section class="lk-section" aria-labelledby="lk-guides">
-      <h2 id="lk-guides">Free guides</h2>
+    <div class="lk-dates" id="lk-dates" hidden>
+      <div class="lk-dates-head"><span>Coming up</span><a href="https://futurepathways.github.io/deadlines/" target="_blank" rel="noopener" data-goatcounter-click="links/fp-deadlines-strip" data-goatcounter-title="Links: Coming up, all deadlines">All deadlines →</a></div>
+      <ul id="lk-dates-list"></ul>
+    </div>
+
+    <section class="lk-section lk-students lk-in" aria-labelledby="lk-students">
+      <h2 id="lk-students">For students and parents</h2>
       <ul class="lk-list">
-        <li><a class="lk-link" href="https://futurepathways.github.io/" target="_blank" rel="noopener" data-goatcounter-click="links/future-pathways" data-goatcounter-title="Links: Future Pathways">
-          <span class="lk-ico"><i class="fa-solid fa-compass" aria-hidden="true"></i></span>
-          <span class="lk-text"><span class="lk-title">Future Pathways</span><span class="lk-sub">Free guides to universities, careers, courses and deadlines, for students and parents</span></span>
-          <i class="fa-solid fa-arrow-up-right-from-square lk-arrow" aria-hidden="true"></i></a></li>
         <li><a class="lk-link" href="https://futurepathways.github.io/opportunities/scholarships-for-cambridge-a-level-students-2027/" target="_blank" rel="noopener" data-goatcounter-click="links/fp-scholarships" data-goatcounter-title="Links: Scholarships guide">
           <span class="lk-ico"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
           <span class="lk-text"><span class="lk-title">Scholarships for Cambridge A Level students</span><span class="lk-sub">2027 entry, country by country</span></span>
@@ -104,69 +217,139 @@
           <span class="lk-ico"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i></span>
           <span class="lk-text"><span class="lk-title">Upcoming deadlines</span><span class="lk-sub">Admissions, scholarships and contests, month by month</span></span>
           <i class="fa-solid fa-arrow-up-right-from-square lk-arrow" aria-hidden="true"></i></a></li>
+      </ul>
+    </section>
+
+    <section class="lk-section lk-teachers lk-in" aria-labelledby="lk-teachers">
+      <h2 id="lk-teachers">For teachers and schools</h2>
+      <ul class="lk-kits">
+        <li><a class="lk-kit" href="cambridge-0478-computer-science.html" data-goatcounter-click="links/kit-0478" data-goatcounter-title="Links: Kit 0478">
+          <span class="lk-ico"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></span>
+          <span class="lk-kit-code">IGCSE 0478</span><span class="lk-kit-name">Computer Science</span><span class="lk-kit-sub">2026-2028 syllabus</span></a></li>
+        <li><a class="lk-kit" href="cambridge-0457-global-perspectives.html" data-goatcounter-click="links/kit-0457" data-goatcounter-title="Links: Kit 0457">
+          <span class="lk-ico"><i class="fa-solid fa-globe" aria-hidden="true"></i></span>
+          <span class="lk-kit-code">IGCSE 0457</span><span class="lk-kit-name">Global Perspectives</span><span class="lk-kit-sub">2025-2027 syllabus</span></a></li>
+        <li><a class="lk-kit" href="cambridge-9618-computer-science.html" data-goatcounter-click="links/kit-9618" data-goatcounter-title="Links: Kit 9618">
+          <span class="lk-ico"><i class="fa-solid fa-microchip" aria-hidden="true"></i></span>
+          <span class="lk-kit-code">AS &amp; A Level 9618</span><span class="lk-kit-name">Computer Science</span><span class="lk-kit-sub">Exams 2027-2029</span></a></li>
+        <li><a class="lk-kit" href="cambridge-9239-global-perspectives.html" data-goatcounter-click="links/kit-9239" data-goatcounter-title="Links: Kit 9239">
+          <span class="lk-ico"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
+          <span class="lk-kit-code">AS &amp; A Level 9239</span><span class="lk-kit-name">Global Perspectives &amp; Research</span><span class="lk-kit-sub">Exams 2026-2028</span></a></li>
+      </ul>
+      <ul class="lk-list">
+        <li><a class="lk-link" href="work-with-me.html" data-goatcounter-click="links/work-with-me" data-goatcounter-title="Links: Work with me">
+          <span class="lk-ico"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
+          <span class="lk-text"><span class="lk-title">Work with me</span><span class="lk-sub">Teacher training, Cambridge programme support and counselling</span></span>
+          <i class="fa-solid fa-arrow-right lk-arrow" aria-hidden="true"></i></a></li>
+      </ul>
+    </section>
+
+    <section class="lk-section lk-apps lk-in" aria-labelledby="lk-apps">
+      <h2 id="lk-apps">Apps for Windows</h2>
+      <ul class="lk-kits">
+        <li><a class="lk-kit" href="drishti.html" data-goatcounter-click="links/drishti" data-goatcounter-title="Links: Drishti">
+          <span class="lk-ico lk-ico--light lk-ico--app"><img src="images/drishti/drishti-logo.png" alt="" width="38" height="38"></span>
+          <span class="lk-kit-name">Drishti</span><span class="lk-kit-sub">Markdown viewer: AI answers and notes with diagrams, maths and tables</span><span class="lk-pill">Free trial</span></a></li>
+        <li><a class="lk-kit" href="shruti.html" data-goatcounter-click="links/shruti" data-goatcounter-title="Links: Shruti">
+          <span class="lk-ico lk-ico--app"><img src="images/shruti/shruti-logo.png" alt="" width="38" height="38"></span>
+          <span class="lk-kit-name">Shruti</span><span class="lk-kit-sub">Offline read-aloud for PDFs, Word files and e-books</span><span class="lk-pill">Free trial</span></a></li>
+      </ul>
+    </section>
+
+    <section class="lk-section lk-follow lk-in" aria-labelledby="lk-follow">
+      <h2 id="lk-follow">Read and follow</h2>
+      <ul class="lk-list">
         <li><a class="lk-link" href="blog/index.html" data-goatcounter-click="links/blog" data-goatcounter-title="Links: Blog">
           <span class="lk-ico"><i class="fa-solid fa-newspaper" aria-hidden="true"></i></span>
           <span class="lk-text"><span class="lk-title">Blog</span><span class="lk-sub">Pick, Learn and Share: what I read, and what it means for students and schools</span></span>
           <i class="fa-solid fa-arrow-right lk-arrow" aria-hidden="true"></i></a></li>
       </ul>
-    </section>
 
-    <section class="lk-section" aria-labelledby="lk-apps">
-      <h2 id="lk-apps">Apps for Windows</h2>
-      <ul class="lk-list">
-        <li><a class="lk-link" href="drishti.html" data-goatcounter-click="links/drishti" data-goatcounter-title="Links: Drishti">
-          <span class="lk-ico lk-ico--light"><img src="images/drishti/drishti-logo.png" alt="" width="38" height="38"></span>
-          <span class="lk-text"><span class="lk-title">Drishti: Markdown viewer</span><span class="lk-sub">Reads AI answers and notes with diagrams, maths and tables. 15-day free trial</span></span>
-          <i class="fa-solid fa-arrow-right lk-arrow" aria-hidden="true"></i></a></li>
-        <li><a class="lk-link" href="shruti.html" data-goatcounter-click="links/shruti" data-goatcounter-title="Links: Shruti">
-          <span class="lk-ico"><img src="images/shruti/shruti-logo.png" alt="" width="38" height="38"></span>
-          <span class="lk-text"><span class="lk-title">Shruti: offline read-aloud</span><span class="lk-sub">Listen to PDFs, Word files and e-books with natural voices. 15-day free trial</span></span>
-          <i class="fa-solid fa-arrow-right lk-arrow" aria-hidden="true"></i></a></li>
-      </ul>
-    </section>
+      <div class="lk-box">
+        <p class="lk-box-head">Newsletters on LinkedIn: tap to subscribe</p>
+        <a class="lk-row" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7534509816816226304" target="_blank" rel="noopener" data-goatcounter-click="links/newsletter-deadline-ahead" data-goatcounter-title="Links: Newsletter Deadline Ahead">
+          <span class="lk-ico"><i class="fa-solid fa-clock" aria-hidden="true"></i></span>
+          <span><span class="lk-row-title">Future Pathways Deadline Ahead</span><span class="lk-row-sub">Before it closes: the application calendar</span></span>
+          <span class="lk-row-act" title="Subscribe on LinkedIn"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></a>
+        <a class="lk-row" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7534509530978889728" target="_blank" rel="noopener" data-goatcounter-click="links/newsletter-opportunities" data-goatcounter-title="Links: Newsletter Opportunities">
+          <span class="lk-ico"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span>
+          <span><span class="lk-row-title">Future Pathways: Opportunities</span><span class="lk-row-sub">Competitions, scholarships and programmes</span></span>
+          <span class="lk-row-act" title="Subscribe on LinkedIn"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></a>
+        <a class="lk-row" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7319958128190443521" target="_blank" rel="noopener" data-goatcounter-click="links/newsletter-musings" data-goatcounter-title="Links: Newsletter Madan's musings">
+          <span class="lk-ico"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span>
+          <span><span class="lk-row-title">Madan's musings</span><span class="lk-row-sub">Things that caught my eye and I wished to share</span></span>
+          <span class="lk-row-act" title="Subscribe on LinkedIn"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></a>
+      </div>
 
-    <section class="lk-section" aria-labelledby="lk-kits">
-      <h2 id="lk-kits">Cambridge teacher kits (free starter in each)</h2>
-      <ul class="lk-list">
-        <li><a class="lk-link" href="cambridge-0478-computer-science.html" data-goatcounter-click="links/kit-0478" data-goatcounter-title="Links: Kit 0478">
-          <span class="lk-ico"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></span>
-          <span class="lk-text"><span class="lk-title">IGCSE Computer Science (0478)</span><span class="lk-sub">Teacher kit for the 2026-2028 syllabus</span></span>
-          <i class="fa-solid fa-arrow-right lk-arrow" aria-hidden="true"></i></a></li>
-        <li><a class="lk-link" href="cambridge-0457-global-perspectives.html" data-goatcounter-click="links/kit-0457" data-goatcounter-title="Links: Kit 0457">
-          <span class="lk-ico"><i class="fa-solid fa-globe" aria-hidden="true"></i></span>
-          <span class="lk-text"><span class="lk-title">IGCSE Global Perspectives (0457)</span><span class="lk-sub">Teacher kit for the 2025-2027 syllabus</span></span>
-          <i class="fa-solid fa-arrow-right lk-arrow" aria-hidden="true"></i></a></li>
-        <li><a class="lk-link" href="cambridge-9618-computer-science.html" data-goatcounter-click="links/kit-9618" data-goatcounter-title="Links: Kit 9618">
-          <span class="lk-ico"><i class="fa-solid fa-microchip" aria-hidden="true"></i></span>
-          <span class="lk-text"><span class="lk-title">AS &amp; A Level Computer Science (9618)</span><span class="lk-sub">Teacher kit for exams 2027-2029</span></span>
-          <i class="fa-solid fa-arrow-right lk-arrow" aria-hidden="true"></i></a></li>
-        <li><a class="lk-link" href="cambridge-9239-global-perspectives.html" data-goatcounter-click="links/kit-9239" data-goatcounter-title="Links: Kit 9239">
-          <span class="lk-ico"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
-          <span class="lk-text"><span class="lk-title">AS &amp; A Level Global Perspectives &amp; Research (9239)</span><span class="lk-sub">Teacher kit for exams 2026-2028</span></span>
-          <i class="fa-solid fa-arrow-right lk-arrow" aria-hidden="true"></i></a></li>
-      </ul>
-    </section>
-
-    <section class="lk-section" aria-labelledby="lk-connect">
-      <h2 id="lk-connect">Connect</h2>
-      <ul class="lk-list">
-        <li><a class="lk-link" href="https://www.linkedin.com/in/madankumarpc" target="_blank" rel="noopener" data-goatcounter-click="links/linkedin" data-goatcounter-title="Links: LinkedIn">
-          <span class="lk-ico"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></span>
-          <span class="lk-text"><span class="lk-title">LinkedIn</span><span class="lk-sub">Posts and articles</span></span>
-          <i class="fa-solid fa-arrow-up-right-from-square lk-arrow" aria-hidden="true"></i></a></li>
-        <li><a class="lk-link" href="work-with-me.html" data-goatcounter-click="links/work-with-me" data-goatcounter-title="Links: Work with me">
-          <span class="lk-ico"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
-          <span class="lk-text"><span class="lk-title">Work with me</span><span class="lk-sub">Teacher training, Cambridge programme support and counselling</span></span>
-          <i class="fa-solid fa-arrow-right lk-arrow" aria-hidden="true"></i></a></li>
-        <li><a class="lk-link" href="contact.html" data-goatcounter-click="links/contact" data-goatcounter-title="Links: Contact">
-          <span class="lk-ico"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
-          <span class="lk-text"><span class="lk-title">Get in touch</span><span class="lk-sub">Send me a message</span></span>
-          <i class="fa-solid fa-arrow-right lk-arrow" aria-hidden="true"></i></a></li>
-      </ul>
+      <div class="lk-box">
+        <p class="lk-box-head">Follow by RSS: tap to copy a feed link</p>
+        <a class="lk-row lk-rss" href="https://futurepathways.github.io/rss.xml" data-copy data-goatcounter-click="links/rss-future-pathways" data-goatcounter-title="Links: RSS Future Pathways">
+          <span class="lk-ico"><i class="fa-solid fa-rss" aria-hidden="true"></i></span>
+          <span><span class="lk-row-title">Future Pathways feed</span><span class="lk-row-sub">Every new guide</span></span>
+          <span class="lk-row-act" aria-live="polite"><i class="fa-solid fa-link" aria-hidden="true"></i> <span class="lk-act-text">Copy link</span></span></a>
+        <a class="lk-row lk-rss" href="https://pcmadankumar.github.io/blog/feed.xml" data-copy data-goatcounter-click="links/rss-blog" data-goatcounter-title="Links: RSS Blog">
+          <span class="lk-ico"><i class="fa-solid fa-rss" aria-hidden="true"></i></span>
+          <span><span class="lk-row-title">My blog feed</span><span class="lk-row-sub">New posts on education, careers and AI</span></span>
+          <span class="lk-row-act" aria-live="polite"><i class="fa-solid fa-link" aria-hidden="true"></i> <span class="lk-act-text">Copy link</span></span></a>
+        <details class="lk-guide">
+          <summary><i class="fa-solid fa-circle-check" aria-hidden="true"></i> New to RSS? How to use these links <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+          <div class="lk-guide-body">
+            <p>RSS brings every new post to one app, without email or social media.</p>
+            <ol>
+              <li><strong>Get a free feed reader:</strong> <a href="https://feedly.com" target="_blank" rel="noopener">Feedly</a> or <a href="https://www.inoreader.com" target="_blank" rel="noopener">Inoreader</a> (web, Android and iPhone).</li>
+              <li><strong>Copy a feed link:</strong> tap a feed above.</li>
+              <li><strong>Add it:</strong> in the reader, tap <strong>+</strong> or <strong>Follow</strong> and paste the link.</li>
+            </ol>
+            <p>New posts then appear in the reader on their own. No sign-up with me, and you can unfollow any time.</p>
+          </div>
+        </details>
+      </div>
     </section>
 
     <p class="lk-foot"><a href="index.html">pcmadankumar.github.io</a></p>
   </main>
+<script>
+/* RSS rows copy their feed link instead of opening raw XML. */
+(function () {
+  document.querySelectorAll('[data-copy]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (!navigator.clipboard || !window.isSecureContext) return; // no clipboard: open the feed instead
+      e.preventDefault();
+      var label = a.querySelector('.lk-act-text');
+      navigator.clipboard.writeText(a.href).then(function () {
+        a.classList.add('is-copied');
+        label.textContent = 'Copied. Paste in your reader';
+        setTimeout(function () { a.classList.remove('is-copied'); label.textContent = 'Copy link'; }, 3000);
+      }, function () { window.open(a.href, '_blank', 'noopener'); });
+    });
+  });
+})();
+
+/* "Coming up": the next three dates from Future Pathways. Hidden if it cannot load. */
+(function () {
+  var box = document.getElementById('lk-dates'), list = document.getElementById('lk-dates-list');
+  if (!box || !window.fetch) return;
+  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var today = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10); // India date
+  fetch('https://futurepathways.github.io/index.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !d.posts) return;
+    var items = d.posts.filter(function (p) { return !p.draft && p.nextDate && p.nextDate >= today; })
+      .sort(function (a, b) { return a.nextDate < b.nextDate ? -1 : a.nextDate > b.nextDate ? 1 : 0; }).slice(0, 3);
+    if (!items.length) return;
+    items.forEach(function (p) {
+      var li = document.createElement('li'), a = document.createElement('a'), pill = document.createElement('span'), t = document.createElement('span');
+      a.href = 'https://futurepathways.github.io' + p.path; a.target = '_blank'; a.rel = 'noopener';
+      a.setAttribute('data-goatcounter-click', 'links/coming-up');
+      a.setAttribute('data-goatcounter-title', 'Links: Coming up item');
+      var parts = p.nextDate.split('-');
+      pill.className = 'lk-date-pill'; pill.textContent = parseInt(parts[2], 10) + ' ' + MON[parseInt(parts[1], 10) - 1];
+      t.className = 'lk-date-title'; t.textContent = p.title;
+      a.appendChild(pill); a.appendChild(t); li.appendChild(a); list.appendChild(li);
+    });
+    box.hidden = false;
+  }).catch(function () {});
+})();
+</script>
 <script data-goatcounter="https://pcmadankumar.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>

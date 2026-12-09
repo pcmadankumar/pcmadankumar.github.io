@@ -574,6 +574,13 @@
 .share-btn.copylink:hover  { background: rgba(201,168,76,0.1); border-color: var(--color-gold); }
 .share-btn.copylink.copied { border-color: #22c55e; color: #22c55e; }
 
+/* RSS (9 Dec 2026): post share bar and the Blog page heading */
+.share-btn.rss  { border-color: rgba(238,128,44,0.5); color: #ee802c; text-decoration: none; }
+.share-btn.rss:hover  { background: #ee802c; border-color: #ee802c; color: #fff; }
+:root[data-theme="light"] .share-btn.rss { color: #b45309; border-color: rgba(180,83,9,0.5); }
+:root[data-theme="light"] .share-btn.rss:hover { background: #b45309; color: #fff; }
+.blog-follow { display: flex; justify-content: flex-start; margin-top: 14px; }
+
 /* Comments Section */
 .cusdis-wrap {
   margin-top: 48px;
