@@ -1264,6 +1264,17 @@ html.js .timeline::before {
   color: var(--color-gold);
 }
 
+/* "Feedback on this website" box (11 Dec 2026): the short-link card opens contact.html#feedback. */
+.form-optional {
+  color: var(--color-muted);
+  font-weight: 400;
+}
+.form-group--feedback {
+  scroll-margin-top: calc(var(--nav-height) + 24px);
+  padding-top: 14px;
+  border-top: 1px dashed var(--color-border);
+}
+
 .form-group input,
 .form-group select,
 .form-group textarea {
