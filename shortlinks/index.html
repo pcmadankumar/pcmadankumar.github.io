@@ -61,6 +61,7 @@
     .retype{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.85rem;color:var(--muted)}
     .retype select{font:inherit;color:var(--text);background:var(--soft);border:1.5px solid var(--border);border-radius:8px;padding:4px 8px}
     .empty{color:var(--muted)}
+    .danger{color:var(--bad);border-color:var(--bad);min-height:30px;padding:3px 10px}
     :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     [hidden]{display:none!important}
   </style>
@@ -121,7 +122,7 @@
   </main>
   <script>
     (function () {
-      var DATA = {"salt":"4cz6EeMsK8eeFfEZC7v2tQ==","iv":"W3x+L7WZrhqv6BgD","iterations":600000,"ct":"zBaPTqfpSACj6NIgXRbR2IDBQHTfmkEKKN1/PELFBXY9j3xI/7QvwldZxrBGSNPOFTnCIMfWX6SwEauyvsgqsRM/iNjkKXJVzcpAGC/wBiWLUDNAxbHQRUUeLpp+Un0vWAov72XkXjcTVc7ayUU5MxH25qFf1o/H8WZG+gxibnchvBzSKvWWVUAPRWLVFAYA1lvRwR0+pTvOhC+0cwlEmefUVoXQir1MT6hoetf06KHfCdnPYx1Qn6fndjoZrL3Ci2LU2PL5meKsS8mYXrzqxZ7YZWvwMC1mFn5v60MPtYUG/RdvOy9eJ/J9OskY8W3mubfLa6Q9tEBNUe9/MsrfOqh65PZy6H8ienYqgHMycItM5KZYVk7P8KCQFJVN9AQ0Sifhf49HkeRzqXfmC871oCIH/fjxqlS/N5TSyRHPsQAtfPs1VNao49P6qHOBi2o+718y1eKX9N0BzNSmHiPY"}, API = "https://shortlinks.madankumarpc.workers.dev";
+      var DATA = {"salt":"4cz6EeMsK8eeFfEZC7v2tQ==","iv":"EGy++ZBf8ulZ8aLP","iterations":600000,"ct":"siXvMfz5j8X/Qy+dQyZqEQTIlGgh2GGzffDDdzc3HH2piG/EZBbh3ANLHpT/jU0775k2FRXD8meoxH2PTCZOgYG5R8321aqGrQuvbzQ/XGrFTXOhH0gax8RlU0Du+N0Pg6YbPfltlJmt997v+WrU/ngQyGzgLKzr0d5PtkfYPilKHPTwvkhILtquBErzhGjpYmR05EIfO7fkGGZ/ecQ2Z8uW/ciIbj83NJJTUJY5HVtGqAS8S9DqEUALIzWDmsTrF8aW/licMq0mdEdXIg0VhsvsZ67oNSKYkZqBvEd6OBA1WsreR+jKkCguk2IDh0pcrk/HnUE4vsoBmw=="}, API = "https://shortlinks.madankumarpc.workers.dev";
       var BASE = 'https://pcmadankumar.github.io/';
       var $ = function (id) { return document.getElementById(id); };
       var form = $('lock'), pin = $('pin'), msg = $('msg'), list = $('list'), items = $('items'), q = $('q'), count = $('count'), btn = $('open');
@@ -187,7 +188,14 @@
               catch (e) { sel.value = l.type; st.textContent = e.message; }
               sel.disabled = false;
             });
-            rt.appendChild(sel); rt.appendChild(st); li.appendChild(rt);
+            var del = el('button', 'btn-ghost danger', 'Delete'); del.type = 'button';
+            del.addEventListener('click', async function () {
+              if (!window.confirm('Delete /' + l.slug + '? Anyone who opens it will get "page not found".')) return;
+              del.disabled = true; st.className = ''; st.textContent = 'Deleting…';
+              try { await call('/v1/delete', { slug: l.slug }); links = links.filter(function (x) { return x.slug !== l.slug; }); render(); }
+              catch (e) { st.textContent = e.message; del.disabled = false; }
+            });
+            rt.appendChild(sel); rt.appendChild(del); rt.appendChild(st); li.appendChild(rt);
           }
           items.appendChild(li);
         });
@@ -216,16 +224,20 @@
       });
       // Suggest a short name from the address, until the short name is typed in.
       var slugTouched = false;
+      var suggested = '', timer = null;
       $('slug').addEventListener('input', function () { slugTouched = true; });
-      $('dest').addEventListener('change', function () {
-        if (slugTouched || $('slug').value) return;
+      $('slug').addEventListener('focus', function () { if (!slugTouched && this.value) { var s = this; setTimeout(function () { s.select(); }, 0); } });
+      $('dest').addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(suggest, 350); });
+      $('dest').addEventListener('change', suggest);
+      function suggest() {
+        if (slugTouched) return;
         try {
           var u = new URL($('dest').value.trim());
           var words = (u.pathname.split('/').filter(Boolean).pop() || u.hostname.replace(/^www\./, '').split('.')[0]).toLowerCase()
             .replace(/\.[a-z0-9]+$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30).replace(/-+$/, '');
-          if (words && !/^[a-z0-9]{16,}$/.test(words)) $('slug').value = words; // skip long random ids such as Google Doc keys
-        } catch (e) {}
-      });
+          $('slug').value = (words && !/^[a-z0-9]{16,}$/.test(words)) ? words : ''; // skip long random ids such as Google Doc keys
+        } catch (e) { $('slug').value = ''; }
+      }
       $('newform').addEventListener('submit', async function (e) {
         e.preventDefault();
         var nm = $('newmsg'), res = $('result'), mk = $('make');
