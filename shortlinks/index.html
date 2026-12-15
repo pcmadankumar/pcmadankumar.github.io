@@ -62,6 +62,18 @@
     .retype select{font:inherit;color:var(--text);background:var(--soft);border:1.5px solid var(--border);border-radius:8px;padding:4px 8px}
     .empty{color:var(--muted)}
     .danger{color:var(--bad);border-color:var(--bad);min-height:30px;padding:3px 10px}
+    .tools{display:flex;gap:8px;align-items:center}
+    .icon{width:40px;min-height:38px;padding:0;display:grid;place-items:center}
+    .icon svg{width:16px;height:16px;fill:currentColor}
+    .edit{grid-column:1/-1;display:grid;gap:12px;border-top:1px dashed var(--border);padding-top:12px;margin-top:4px}
+    .edit .lbl{display:block;font-weight:600;margin:0 0 6px}
+    .types.compact{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .types.compact label{align-items:center;padding:8px 10px}
+    .types.compact input{margin-top:0}
+    .edit-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .edit-actions .danger{margin-left:auto;min-height:36px}
+    .edit .msg{margin:0;min-height:0}
+    @media (max-width:520px){.types.compact{grid-template-columns:1fr}}
     :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     [hidden]{display:none!important}
   </style>
@@ -122,7 +134,7 @@
   </main>
   <script>
     (function () {
-      var DATA = {"salt":"4cz6EeMsK8eeFfEZC7v2tQ==","iv":"XvXPeliSc95GK1Q7","iterations":600000,"ct":"SgoAICQ9l+ZfHifH8Lwrtdm1BhvMSJG1A3n/fMXy7/XU0KNRtCbeBnWbOk018zuT9UuEVKuBu3zjhnWivll3PReJ1G7zhjn1Vo6njqmDdrcfc7JrKsAME8ahDKstaPJU3N1HbKjxQAXyeVsaJwSP0rE2SsulDcrtxLHKAmPfv7JCuAIf62jWEOaX4Z1pDGElJffJg7LfjYn3iDgVIocL6tj1z7BHeW0TGoOHkT9BZUjtHgFUTHqveprZ9Kaoya/HCbtYi0IGCWcWx3EbRJ5vGWfWgs3rnWOWyTYsI1orryBVBpNiKhq02snV9W+fSlriCK/1d/tnQvAu38Hy+Cu02KwFKSfgHHVTTmRVA17pyzGHe4pTnEG8SwJH1dm46BOE0Eg6stLG3Y9NwTB3wx6AtBFhp/IPJ0gBVJnnYgyy7IgkctXrAD8Ztz5FOv4QcvJGZaeRb7aM6sK7L2YMlYzBfS5MfdJa5Gy8WfQ2o5dsbB0zlDePxS33Nr1H1z3CtVboo0lgGpUsLcLJ/YzYC9gQn0Kf1eGU8+8O5iGQAU2OPE80lYpkCVk1MjF3qtg35lN3bvoOBDH9Y5PurDfqzMPrzKEUHhpnIwsJGFdkwXzyB+sX"}, API = "https://shortlinks.madankumarpc.workers.dev";
+      var DATA = {"salt":"4cz6EeMsK8eeFfEZC7v2tQ==","iv":"AfgsE9pa+/s75Tb1","iterations":600000,"ct":"NUrAt0TCWiaRlvu3PGXcN8qZVbGQlnRFKWm8J4t9YaqDnJDKjC1KJgX4z73cRHox3OZZfr3xgurScQKGuYj7IwVAzXft9ZBbEYG3Iht1abPcrNpcjL2wPscCNscAD2GzCDHUTCrF2DKIcT/xSqmWrjT48U5YDCWy/oq5umJP6r0mXix9BO31TOwYB0yIHmcfP8wpp3Tgi036vSYumpa7jD+/mCn/T2JdsnExdSznlmWRMZrj8hgdLFI2qZuKjsCHG6b1vXSwIdOSnMyKzk9FaxfVolm3PUbg7jEHODlcw+6NCJ1/crNSSq52o4LBrAMRb+0DauEqPUE1x6S1xcOFcvOdanvBSESdcSiPeL2Mr6J75p71zj3S8m8FPc3N+ItuE7WpSnQSsS3tg91QOzXjtZpspfc0gvydjzkkOE/1GeNdYwil6wEfdqpzZQCq6UE6R6IUWspb6igrVd5YMVmsCT4sNg5WHlaqCFrD9IrZhhyWcNQGfQ0mEXn9SJh5BOFV7KdQ6pCkiN9PWOY31/6yTxQaX/YZZtx7a9RAXx4EuqelWJ5s2/uHUVKhS4wdvp59UnZBr6FwzFuRE7zO38yCGwNZdGriJnMrVeQhOz5bSXJC"}, API = "https://shortlinks.madankumarpc.workers.dev";
       var BASE = 'https://pcmadankumar.github.io/';
       var $ = function (id) { return document.getElementById(id); };
       var form = $('lock'), pin = $('pin'), msg = $('msg'), list = $('list'), items = $('items'), q = $('q'), count = $('count'), btn = $('open');
@@ -158,6 +170,56 @@
         });
         return b;
       }
+      // Font Awesome "pen" (solid), inlined because this page loads no icon font.
+      var PEN = '<svg viewBox="0 0 512 512" aria-hidden="true"><path d="M362.7 19.3L314.3 67.7 444.3 197.7l48.4-48.4c25-25 25-65.5 0-90.5L453.3 19.3c-25-25-65.5-25-90.5 0zm-71 71L58.6 323.5c-10.4 10.4-18 23.3-22.2 37.4L1 481.2C-1.5 489.7 .8 498.8 7 505s15.3 8.5 23.7 6.1l120.3-35.4c14.1-4.2 27-11.8 37.4-22.2L421.7 220.3 291.7 90.3z"/></svg>';
+      var flash = {};
+      function openEdit(li, l, pen) {
+        if (li.querySelector('.edit')) return;
+        pen.hidden = true;
+        var f = el('form', 'edit'); f.noValidate = true;
+        var d1 = el('label', 'f'); d1.appendChild(el('span', 'lbl', 'Goes to'));
+        var di = el('input'); di.type = 'url'; di.inputMode = 'url'; di.value = l.destination; d1.appendChild(di);
+        var fs = el('fieldset', 'f'); fs.appendChild(el('legend', null, 'Type'));
+        var ty = el('div', 'types compact');
+        ['personal', 'organisational', 'external'].forEach(function (t) {
+          var lab = el('label'); var r = el('input'); r.type = 'radio'; r.name = 'type-' + l.slug; r.value = t; r.checked = t === l.type;
+          lab.appendChild(r); lab.appendChild(el('b', null, cap(t))); ty.appendChild(lab);
+        });
+        fs.appendChild(ty);
+        var n1 = el('label', 'f'); n1.appendChild(el('span', 'lbl', 'Note for yourself'));
+        var ni = el('input'); ni.maxLength = 200; ni.value = l.note || ''; n1.appendChild(ni);
+        var row = el('div', 'edit-actions');
+        var save = el('button', 'btn', 'Save'); save.type = 'submit';
+        var cancel = el('button', 'btn-ghost', 'Cancel'); cancel.type = 'button';
+        var del = el('button', 'btn-ghost danger', 'Delete link'); del.type = 'button';
+        var st = el('span', 'msg'); st.setAttribute('role', 'alert');
+        row.appendChild(save); row.appendChild(cancel); row.appendChild(del);
+        f.appendChild(d1); f.appendChild(fs); f.appendChild(n1); f.appendChild(row); f.appendChild(st);
+        li.appendChild(f); di.focus();
+        function close() { f.remove(); pen.hidden = false; pen.focus(); }
+        cancel.addEventListener('click', close);
+        f.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+        f.addEventListener('submit', async function (e) {
+          e.preventDefault(); st.textContent = '';
+          var body = { slug: l.slug }, picked = f.querySelector('input[type=radio]:checked');
+          var nd = di.value.trim(), nn = ni.value.trim();
+          if (!/^https:\/\//.test(nd)) { st.textContent = 'The address must start with https://'; di.focus(); return; }
+          if (nd !== l.destination) body.destination = nd;
+          if (picked && picked.value !== l.type) body.type = picked.value;
+          if (nn !== (l.note || '')) body.note = nn;
+          if (Object.keys(body).length === 1) { close(); return; }
+          save.disabled = true; save.textContent = 'Saving…';
+          try { var j = await call('/v1/update', body); Object.assign(l, j.link); if (!j.link.note) delete l.note;
+                flash[l.slug] = 'Saved. The change is live in about a minute.'; render(); }
+          catch (err) { st.textContent = err.message; save.disabled = false; save.textContent = 'Save'; }
+        });
+        del.addEventListener('click', async function () {
+          if (!window.confirm('Delete /' + l.slug + '? Anyone who opens it will get "page not found".')) return;
+          del.disabled = true; st.textContent = '';
+          try { await call('/v1/delete', { slug: l.slug }); links = links.filter(function (x) { return x.slug !== l.slug; }); render(); }
+          catch (err) { st.textContent = err.message; del.disabled = false; }
+        });
+      }
       function render() {
         var words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
         items.textContent = '';
@@ -170,33 +232,21 @@
           var li = el('li'); li.setAttribute('data-type', l.type);
           var a = el('a', 'slug', '/' + l.slug); a.href = url; a.target = '_blank'; a.rel = 'noopener';
           var meta = el('div', 'meta'); meta.appendChild(el('span', 'pill', cap(l.type) + (l.managed === false ? ' (made by hand)' : '')));
-          meta.appendChild(document.createTextNode('Created ' + fmt(l.created)));
+          meta.appendChild(document.createTextNode('Created ' + fmt(l.created) + (l.updated && l.updated !== l.created ? ' · edited ' + fmt(l.updated) : '')));
           var left = el('div'); left.appendChild(a); left.appendChild(meta);
+          var tools = el('div', 'tools'); tools.appendChild(copyBtn(url));
+          if (l.managed !== false) {
+            var pen = el('button', 'btn-ghost icon'); pen.type = 'button'; pen.title = 'Edit';
+            pen.setAttribute('aria-label', 'Edit /' + l.slug); pen.innerHTML = PEN;
+            pen.addEventListener('click', function () { openEdit(li, l, pen); });
+            tools.appendChild(pen);
+          }
           var dest = el('div', 'dest'); dest.appendChild(document.createTextNode('Goes to: '));
           var da = el('a', null, l.destination); da.href = l.destination; da.target = '_blank'; da.rel = 'noopener noreferrer'; dest.appendChild(da);
-          li.appendChild(left); li.appendChild(copyBtn(url)); li.appendChild(dest);
+          li.appendChild(left); li.appendChild(tools); li.appendChild(dest);
           if (l.note) li.appendChild(el('p', 'note', l.note));
-          if (l.managed !== false) {
-            var rt = el('div', 'retype'); rt.appendChild(document.createTextNode('Change type:'));
-            var sel = el('select'); sel.setAttribute('aria-label', 'Change type of /' + l.slug);
-            ['personal', 'organisational', 'external'].forEach(function (t) { var o = el('option', null, cap(t)); o.value = t; if (t === l.type) o.selected = true; sel.appendChild(o); });
-            var st = el('span');
-            sel.addEventListener('change', async function () {
-              sel.disabled = true; st.className = ''; st.textContent = 'Saving…';
-              try { await call('/v1/set-type', { slug: l.slug, type: sel.value }); l.type = sel.value; li.setAttribute('data-type', l.type);
-                    li.querySelector('.pill').textContent = cap(l.type); st.className = 'ok'; st.textContent = 'Saved. Live in about a minute.'; }
-              catch (e) { sel.value = l.type; st.textContent = e.message; }
-              sel.disabled = false;
-            });
-            var del = el('button', 'btn-ghost danger', 'Delete'); del.type = 'button';
-            del.addEventListener('click', async function () {
-              if (!window.confirm('Delete /' + l.slug + '? Anyone who opens it will get "page not found".')) return;
-              del.disabled = true; st.className = ''; st.textContent = 'Deleting…';
-              try { await call('/v1/delete', { slug: l.slug }); links = links.filter(function (x) { return x.slug !== l.slug; }); render(); }
-              catch (e) { st.textContent = e.message; del.disabled = false; }
-            });
-            rt.appendChild(sel); rt.appendChild(del); rt.appendChild(st); li.appendChild(rt);
-          }
+          if (l.managed === false) li.appendChild(el('p', 'note', 'Made by hand, so it is not edited here. Ask Claude Code to change it.'));
+          if (flash[l.slug]) { li.appendChild(el('p', 'note ok', flash[l.slug])); delete flash[l.slug]; }
           items.appendChild(li);
         });
         var by = {}; links.forEach(function (l) { by[l.type] = (by[l.type] || 0) + 1; });
