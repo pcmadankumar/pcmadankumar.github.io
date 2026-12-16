@@ -6,13 +6,27 @@
     <link>https://pcmadankumar.github.io/blog/</link>
     <description>Posts by Madan Kumar PC on Cambridge education, career guidance, AI and EdTech.</description>
     <language>en-IN</language>
-    <lastBuildDate>Wed, 25 Nov 2026 00:00:00 +0530</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0530</lastBuildDate>
     <atom:link href="https://pcmadankumar.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://pcmadankumar.github.io/assets/og-image.jpg</url>
       <title>Madan Kumar PC: Blog</title>
       <link>https://pcmadankumar.github.io/blog/</link>
     </image>
+    <item>
+      <title>From Rephrasing Emails to My Own AI Assistant</title>
+      <link>https://pcmadankumar.github.io/blog/posts/from-rephrasing-emails-to-my-own-ai-assistant.html</link>
+      <guid isPermaLink="true">https://pcmadankumar.github.io/blog/posts/from-rephrasing-emails-to-my-own-ai-assistant.html</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0530</pubDate>
+      <dc:creator>Madan Kumar PC</dc:creator>
+      <category>AI</category>
+      <category>Productivity</category>
+      <category>Students</category>
+      <category>Personal Growth</category>
+      <description>Nine small steps took me from asking AI to rephrase emails to an assistant that knows my work, reminds me what is due and asks me questions back. Why every learner should build their own, six ways to start this week, and how to stay safe while you do.</description>
+      <enclosure url="https://pcmadankumar.github.io/assets/blog/from-rephrasing-emails-to-my-own-ai-assistant/hero.jpg" length="81873" type="image/jpeg"/>
+      <media:content url="https://pcmadankumar.github.io/assets/blog/from-rephrasing-emails-to-my-own-ai-assistant/hero.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>The Supermarket Is a Business School</title>
       <link>https://pcmadankumar.github.io/blog/posts/the-supermarket-is-a-business-school.html</link>
