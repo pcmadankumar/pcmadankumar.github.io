@@ -1,0 +1,7 @@
+# Local only: never published (17 Dec 2026, site/ became the git copy)
+tools/
+shortlinks/settings.json
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini
