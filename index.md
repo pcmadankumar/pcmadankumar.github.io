@@ -297,7 +297,7 @@ Lifelong Learning · Learning Standards · Life Skills · Sketch Noting · Criti
 
 #### TLRI — Free Teacher Resources Website
 **Tech / focus:** Astro, TypeScript, Tailwind CSS, GitHub Actions, GitHub Pages, Pagefind | **Period:** 2026 – Present | **Status:** live  
-**Link:** https://tlri-site.github.io/  
+**Link:** https://www.tlriindia.com/  
 
 The website of TIPS Learning and Research Institute (TLRI), the teacher training wing where I am Future Pathways Head and a trainer. I built it and look after it: curriculum hubs for CBSE, Cambridge, IB PYP and Early Years teachers, 60+ free recorded sessions in six themes that load from YouTube only when played, 40+ posts for teachers, a resource library, events, training courses and school partnerships, full-text search and an RSS feed. Static and built from free tools, with simple routines so the team can add posts, recordings and resources. More about TLRI .
 

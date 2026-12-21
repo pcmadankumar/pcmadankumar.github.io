@@ -71,7 +71,7 @@
           '<a href="#" class="nav-dropdown-toggle nav-sister">My Sites <i class="fa-solid fa-chevron-down nav-chevron"></i></a>' +
           '<ul class="nav-dropdown-menu">' +
             '<li><a href="https://futurepathways.github.io/" target="_blank" rel="noopener">Future Pathways <i class="fa-solid fa-arrow-up-right-from-square nav-ext-icon" aria-hidden="true"></i><span class="nav-sub">For students and parents</span></a></li>' +
-            '<li><a href="https://tlri-site.github.io/" target="_blank" rel="noopener">TLRI <i class="fa-solid fa-arrow-up-right-from-square nav-ext-icon" aria-hidden="true"></i><span class="nav-sub">For teachers</span></a></li>' +
+            '<li><a href="https://www.tlriindia.com/" target="_blank" rel="noopener">TLRI <i class="fa-solid fa-arrow-up-right-from-square nav-ext-icon" aria-hidden="true"></i><span class="nav-sub">For teachers</span></a></li>' +
           '</ul>' +
         '</li>' +
         '<li><a href="' + p + '/work-with-me.html"' + a('work-with-me.html') + '>Work with Me</a></li>' +
