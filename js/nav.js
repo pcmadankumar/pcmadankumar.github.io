@@ -53,7 +53,7 @@
             '<li><a href="' + p + '/achievements.html"' + a('achievements.html') + '>Achievements</a></li>' +
             '<li><a href="' + p + '/certifications.html"' + a('certifications.html') + '>Certifications</a></li>' +
             '<li><a href="' + p + '/work_projects.html"' + a('work_projects.html') + '>Work Projects</a></li>' +
-            '<li><a href="' + p + '/future-pathways.html"' + a('future-pathways.html') + '>Future Pathways</a></li>' +
+            '<li><a href="' + p + '/growth-axis-careers.html"' + a('growth-axis-careers.html') + '>Growth Axis Careers</a></li>' +
             '<li><a href="' + p + '/tlri.html"' + a('tlri.html') + '>TLRI</a></li>' +
             '<li><a href="' + p + '/testimonials.html"' + a('testimonials.html') + '>Testimonials</a></li>' +
           '</ul>' +
@@ -70,7 +70,7 @@
         '<li class="nav-dropdown nav-sites">' +
           '<a href="#" class="nav-dropdown-toggle nav-sister">My Sites <i class="fa-solid fa-chevron-down nav-chevron"></i></a>' +
           '<ul class="nav-dropdown-menu">' +
-            '<li><a href="https://futurepathways.github.io/" target="_blank" rel="noopener">Future Pathways <i class="fa-solid fa-arrow-up-right-from-square nav-ext-icon" aria-hidden="true"></i><span class="nav-sub">For students and parents</span></a></li>' +
+            '<li><a href="https://growthaxiscareers.github.io/" target="_blank" rel="noopener">Growth Axis Careers <i class="fa-solid fa-arrow-up-right-from-square nav-ext-icon" aria-hidden="true"></i><span class="nav-sub">For students and parents</span></a></li>' +
             '<li><a href="https://www.tlriindia.com/" target="_blank" rel="noopener">TLRI <i class="fa-solid fa-arrow-up-right-from-square nav-ext-icon" aria-hidden="true"></i><span class="nav-sub">For teachers</span></a></li>' +
           '</ul>' +
         '</li>' +

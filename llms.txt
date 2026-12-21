@@ -202,10 +202,10 @@ English Practice Paper & Worksheet Library (Lower Secondary, IGCSE ESL & AS Leve
 
 ### Future Pathways (FP) & Career Guidance Projects
 
-Future Pathways — Career Guidance Website (live; 2026 – Present)
+Growth Axis Careers — Career Guidance Website (live; 2026 – Present)
   A free career-guidance website for students and parents in India, written and run by me. Plain-language guides on careers, courses, countries, universities and opportunities sit alongside Career Roadmaps that map roles to school subjects, degrees and entrance exams, an Upcoming Deadlines page with calendar downloads, start-here pages for each grade band, full-text search and saved posts. A daily automatic rebuild keeps every deadline badge current.
   Tech / focus: Astro, TypeScript, GitHub Actions, GitHub Pages, Pagefind.
-  Link: https://futurepathways.github.io/
+  Link: https://growthaxiscareers.github.io/
 
 University & Course Admissions Advisory Series (ongoing; 2026 – Present)
   A growing library of fact-checked advisory documents guiding TIPS students through competitive university and entrance-exam pathways — ESAT, design programmes (NATA/UCEED/NID), Materials Science abroad, Biotechnology in India, and Mathematics syllabus comparisons (SAT vs IPMAT vs Cambridge A Level). Every claim is verified against official university and board portals, never aggregators, with numbered endnotes and a full source list. Each document ships as branded Word, PDF, and an accompanying Excel exam/deadline matrix. Built to give students and parents a single reliable reference instead of scattered forum advice.
@@ -289,9 +289,9 @@ Vritta — External Training Tracker (in use; 2026 – Present)
 
 ---
 
-## Future Pathways (separate site)
+## Growth Axis Careers (separate site)
 
-Future Pathways — https://futurepathways.github.io/ — is the careers, courses, countries, universities and
+Future Pathways — https://growthaxiscareers.github.io/ — is the careers, courses, countries, universities and
 opportunities guidance site built, written and run by Madan Kumar PC for students in Grades 6 to 12 and their
 parents. The student and parent guides on this blog are also published there, and each such post here carries a
 canonical link to its Future Pathways copy. The blog is organised in three categories: Future Pathways, Training,
@@ -318,7 +318,7 @@ Head and a trainer. Future Pathways is for students and parents; TLRI is for tea
 | Work Projects | https://pcmadankumar.github.io/work_projects.html | Built projects with descriptions |
 | Training | https://pcmadankumar.github.io/training/index.html | Training for schools and teachers: signature workshops, who it is for, how it works |
 | Trainings Delivered | https://pcmadankumar.github.io/training/delivered.html | Trainings delivered: audience, participants, dates |
-| Future Pathways | https://pcmadankumar.github.io/future-pathways.html | The student and parent guidance site Madan built and runs: https://futurepathways.github.io/ |
+| Future Pathways | https://pcmadankumar.github.io/growth-axis-careers.html | The student and parent guidance site Madan built and runs: https://growthaxiscareers.github.io/ |
 | TLRI | https://pcmadankumar.github.io/tlri.html | The free teacher resources website Madan built and looks after: https://www.tlriindia.com/ |
 | Work with Me | https://pcmadankumar.github.io/work-with-me.html | Services, signature workshops, FAQ |
 | Resources | https://pcmadankumar.github.io/resources.html | Cambridge teaching packs |

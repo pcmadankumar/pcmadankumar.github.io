@@ -440,12 +440,12 @@ projects:
     status: ["Status: prepared and used"]
     tech: ["Cambridge Lower Secondary", "IGCSE ESL", "AS Level General Paper", "Original Passages", "Mark Schemes"]
     description: "A cross-level library of original English practice materials built to give students authentic, exam-style rehearsal beyond what past papers alone can offer. Covers Cambridge Lower Secondary Stage 8 English (a complete 22-paper fiction and non-fiction series), IGCSE English as a Second Language, and AS Level English General Paper Section A and B comprehension papers. Every passage is original to avoid copyright issues while mirroring the exact question taxonomy, mark allocation, and levels-of-response grids of the real Cambridge papers. Each paper ships as a full question paper plus a detailed mark scheme, with shorter mini-worksheets built for targeted, single-skill practice. Built to give TIPS English teachers a constantly refreshable bank of exam-realistic material."
-  - name: "Future Pathways — Career Guidance Website"
+  - name: "Growth Axis Careers — Career Guidance Website"
     category: "Future Pathways (FP) & Career Guidance Projects"
     period: "2026 – Present"
     status: ["Status: live"]
     tech: ["Astro", "TypeScript", "GitHub Actions", "GitHub Pages", "Pagefind"]
-    url: "https://futurepathways.github.io/"
+    url: "https://growthaxiscareers.github.io/"
     description: "A free career-guidance website for students and parents in India, written and run by me. Plain-language guides on careers, courses, countries, universities and opportunities sit alongside Career Roadmaps that map roles to school subjects, degrees and entrance exams, an Upcoming Deadlines page with calendar downloads, start-here pages for each grade band, full-text search and saved posts. A daily automatic rebuild keeps every deadline badge current."
   - name: "University & Course Admissions Advisory Series"
     category: "Future Pathways (FP) & Career Guidance Projects"
@@ -568,7 +568,7 @@ pages:
     title: Training for Schools & Teachers | Madan Kumar PC
   - url: https://pcmadankumar.github.io/training/delivered.html
     title: Trainings Delivered | Madan Kumar PC
-  - url: https://pcmadankumar.github.io/future-pathways.html
+  - url: https://pcmadankumar.github.io/growth-axis-careers.html
     title: Future Pathways | Madan Kumar PC
   - url: https://pcmadankumar.github.io/work-with-me.html
     title: Work with Me | Madan Kumar PC

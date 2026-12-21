@@ -361,9 +361,9 @@ A cross-level library of original English practice materials built to give stude
 
 ### Future Pathways (FP) & Career Guidance Projects
 
-#### Future Pathways — Career Guidance Website
+#### Growth Axis Careers — Career Guidance Website
 **Tech / focus:** Astro, TypeScript, GitHub Actions, GitHub Pages, Pagefind | **Period:** 2026 – Present | **Status:** live  
-**Link:** https://futurepathways.github.io/  
+**Link:** https://growthaxiscareers.github.io/  
 
 A free career-guidance website for students and parents in India, written and run by me. Plain-language guides on careers, courses, countries, universities and opportunities sit alongside Career Roadmaps that map roles to school subjects, degrees and entrance exams, an Upcoming Deadlines page with calendar downloads, start-here pages for each grade band, full-text search and saved posts. A daily automatic rebuild keeps every deadline badge current.
 
