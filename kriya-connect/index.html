@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <title>Connect Claude to Kriya</title>
+    <!--
+      The Kriya connector's sign-in and consent page (design 2026-12-21-claude-connector-design.md).
+      Supabase Auth's OAuth server sends Claude's sign-in here with ?authorization_id=…; Madan signs in
+      with his Kriya account and allows or refuses. Source: Kriya_windows/connector-site/index.html.
+      scripts/build-connector-site.mjs fills in the project address and the publishable key (the
+      public key every Kriya app carries). No other key ever goes in this page.
+    -->
+    <style>
+      :root {
+        --bg: #fffdf8; --surface: #ffffff; --line: #d9d3c4; --text: #141414; --muted: #6b6b6b;
+        --accent: #c9a84c; --accent-text: #7a6222; --on-accent: #0a0a0a;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a0a0a; --surface: #151412; --line: #34302a; --text: #f3ead2; --muted: #a99f86;
+          --accent-text: #d9bd6a;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+        background: var(--bg); color: var(--text);
+        font: 16px/1.5 'Source Sans 3', 'Segoe UI', Roboto, system-ui, sans-serif;
+      }
+      main {
+        width: 100%; max-width: 400px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 14px; padding: 28px 24px;
+      }
+      header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+      header svg { width: 40px; height: 40px; flex: none; }
+      h1 { font: 700 22px/1.25 'Source Serif 4', Georgia, serif; margin: 0; }
+      p { margin: 0 0 14px; }
+      .muted { color: var(--muted); font-size: 14px; }
+      label { display: block; font-size: 14px; color: var(--muted); margin: 12px 0 4px; }
+      input {
+        width: 100%; font: inherit; color: inherit; background: transparent; padding: 10px 12px;
+        border: 1px solid var(--line); border-radius: 8px;
+      }
+      input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .buttons { display: flex; gap: 10px; margin-top: 20px; }
+      button {
+        flex: 1; font: 600 16px/1 inherit; font-family: inherit; padding: 12px; border-radius: 8px;
+        border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer;
+      }
+      button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+      button:disabled { opacity: 0.6; cursor: default; }
+      .link { background: none; border: 0; padding: 0; color: var(--accent-text); font: inherit; cursor: pointer; text-decoration: underline; }
+      .error { color: #b3261e; }
+      @media (prefers-color-scheme: dark) { .error { color: #f2b8b5; } }
+      ul { margin: 0 0 14px; padding-left: 20px; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <svg viewBox="0 0 32 32" role="img" aria-label="MK">
+          <circle cx="16" cy="16" r="16" fill="#0a0a0a" />
+          <circle cx="16" cy="16" r="14.6" fill="none" stroke="#C9A84C" stroke-width="0.6" />
+          <text x="16" y="20.6" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif"
+            font-size="12.5" font-weight="700" fill="#C9A84C">MK</text>
+        </svg>
+        <h1>Connect Claude to Kriya</h1>
+      </header>
+
+      <section id="busy"><p class="muted">One moment…</p></section>
+
+      <section id="message" hidden>
+        <p id="message-text"></p>
+      </section>
+
+      <form id="sign-in" hidden>
+        <p>Sign in with your Kriya account.</p>
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="username" required />
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required />
+        <p id="sign-in-error" class="error" hidden></p>
+        <div class="buttons"><button class="primary" type="submit">Sign in</button></div>
+      </form>
+
+      <section id="consent" hidden>
+        <p><strong id="client-name">Claude</strong> wants to read and fill in your Kriya pages and important dates.</p>
+        <ul>
+          <li>It can read any day, week, month or year page, and fill in or change its boxes.</li>
+          <li>It can add and remove important dates.</li>
+          <li>It cannot delete pages, reset or restore Kriya, or change your settings.</li>
+        </ul>
+        <p class="muted">Signed in as <span id="who"></span>. <button class="link" id="sign-out" type="button">Not you?</button></p>
+        <p id="consent-error" class="error" hidden></p>
+        <div class="buttons">
+          <button id="deny" type="button">Don't allow</button>
+          <button id="allow" class="primary" type="button">Allow</button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module">
+      const SUPABASE_URL = 'https://yufbyuuhmugvmkdiybav.supabase.co'
+      const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_2vFnVgkYfdvybDmaD28QuA_NFuswnRf'
+
+      const $ = (id) => document.getElementById(id)
+      const show = (id) => {
+        for (const s of ['busy', 'message', 'sign-in', 'consent']) $(s).hidden = s !== id
+      }
+      const say = (text) => {
+        $('message-text').textContent = text
+        show('message')
+      }
+      const AGAIN = 'Go back to Claude and connect Kriya again.'
+
+      const authorizationId = new URLSearchParams(location.search).get('authorization_id')
+
+      async function start() {
+        if (!authorizationId) {
+          say('Claude opens this page when you connect Kriya. Start from Connectors in the Claude app.')
+          return
+        }
+        if (SUPABASE_URL.startsWith('__') || SUPABASE_PUBLISHABLE_KEY.startsWith('__')) {
+          say('This copy of the page has not been set up yet.')
+          return
+        }
+        let createClient
+        try {
+          ;({ createClient } = await import('https://esm.sh/@supabase/supabase-js@2'))
+        } catch {
+          say('The page could not load. Check the internet connection and reload it.')
+          return
+        }
+        const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+          auth: { storageKey: 'kriya-connect', persistSession: true, detectSessionInUrl: false }
+        })
+
+        const consent = async () => {
+          show('busy')
+          const { data, error } = await supabase.auth.oauth.getAuthorizationDetails(authorizationId)
+          if (error || !data) {
+            say(`This sign-in request has run out or was already used. ${AGAIN}`)
+            return
+          }
+          if (!('authorization_id' in data)) {
+            // Allowed before: straight back to Claude.
+            location.assign(data.redirect_url)
+            return
+          }
+          const { data: me } = await supabase.auth.getUser()
+          $('client-name').textContent = data.client?.name || 'Claude'
+          $('who').textContent = me.user?.email ?? 'your Kriya account'
+          show('consent')
+        }
+
+        const decide = async (allow) => {
+          $('allow').disabled = $('deny').disabled = true
+          $('consent-error').hidden = true
+          const { data, error } = allow
+            ? await supabase.auth.oauth.approveAuthorization(authorizationId)
+            : await supabase.auth.oauth.denyAuthorization(authorizationId)
+          if (error || !data?.redirect_url) {
+            $('consent-error').textContent = `That did not go through. ${AGAIN}`
+            $('consent-error').hidden = false
+            $('allow').disabled = $('deny').disabled = false
+            return
+          }
+          location.assign(data.redirect_url)
+        }
+
+        $('allow').addEventListener('click', () => decide(true))
+        $('deny').addEventListener('click', () => decide(false))
+        $('sign-out').addEventListener('click', async () => {
+          await supabase.auth.signOut()
+          show('sign-in')
+        })
+        $('sign-in').addEventListener('submit', async (e) => {
+          e.preventDefault()
+          $('sign-in-error').hidden = true
+          const { error } = await supabase.auth.signInWithPassword({
+            email: $('email').value.trim(),
+            password: $('password').value
+          })
+          if (error) {
+            $('sign-in-error').textContent =
+              error.status === 400 ? 'That email and password do not match a Kriya account.' : `Could not sign in: ${error.message}`
+            $('sign-in-error').hidden = false
+            return
+          }
+          $('password').value = ''
+          await consent()
+        })
+
+        const { data } = await supabase.auth.getSession()
+        if (data.session) await consent()
+        else show('sign-in')
+      }
+
+      start().catch(() => say(`Something went wrong. ${AGAIN}`))
+    </script>
+  </body>
+</html>
