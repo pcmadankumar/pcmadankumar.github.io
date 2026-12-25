@@ -3653,3 +3653,6 @@ main.page-content { overflow-x: clip; }
 
 /* hidden must win over display rules (25 Dec 2026) */
 [hidden] { display: none !important; }
+
+/* Growth Axis Careers mark next to its links (25 Dec 2026): the sister sites' shared signature */
+.gac-mark { width: 1em; height: 1em; vertical-align: -0.15em; margin-right: 0.35em; flex: none; }

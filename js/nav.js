@@ -70,7 +70,7 @@
         '<li class="nav-dropdown nav-sites">' +
           '<a href="#" class="nav-dropdown-toggle nav-sister">My Sites <i class="fa-solid fa-chevron-down nav-chevron"></i></a>' +
           '<ul class="nav-dropdown-menu">' +
-            '<li><a href="https://growthaxiscareers.github.io/" target="_blank" rel="noopener">Growth Axis Careers <i class="fa-solid fa-arrow-up-right-from-square nav-ext-icon" aria-hidden="true"></i><span class="nav-sub">For students and parents</span></a></li>' +
+            '<li><a href="https://growthaxiscareers.github.io/" target="_blank" rel="noopener"><svg class="gac-mark" viewBox="0 0 40 40" width="16" height="16" aria-hidden="true"><path d="M6 33h28" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" opacity=".55"/><rect x="8" y="23" width="7" height="7" rx="2" fill="#5ee7ff" opacity=".7"/><rect x="17" y="17" width="7" height="13" rx="2" fill="#818cf8"/><rect x="26" y="11" width="7" height="19" rx="2" fill="#a78bfa"/><circle cx="29.5" cy="5.5" r="3" fill="#a78bfa"/></svg>Growth Axis Careers <i class="fa-solid fa-arrow-up-right-from-square nav-ext-icon" aria-hidden="true"></i><span class="nav-sub">For students and parents</span></a></li>' +
             '<li><a href="https://www.tlriindia.com/" target="_blank" rel="noopener">TLRI <i class="fa-solid fa-arrow-up-right-from-square nav-ext-icon" aria-hidden="true"></i><span class="nav-sub">For teachers</span></a></li>' +
           '</ul>' +
         '</li>' +
