@@ -6,13 +6,26 @@
     <link>https://pcmadankumar.github.io/blog/</link>
     <description>Posts by Madan Kumar PC on Cambridge education, career guidance, AI and EdTech.</description>
     <language>en-IN</language>
-    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0530</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 00:00:00 +0530</lastBuildDate>
     <atom:link href="https://pcmadankumar.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://pcmadankumar.github.io/assets/og-image.jpg</url>
       <title>Madan Kumar PC: Blog</title>
       <link>https://pcmadankumar.github.io/blog/</link>
     </image>
+    <item>
+      <title>How to Lead People Who Don't Report to You</title>
+      <link>https://pcmadankumar.github.io/blog/posts/how-to-lead-people-who-dont-report-to-you.html</link>
+      <guid isPermaLink="true">https://pcmadankumar.github.io/blog/posts/how-to-lead-people-who-dont-report-to-you.html</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0530</pubDate>
+      <dc:creator>Madan Kumar PC</dc:creator>
+      <category>School Leadership</category>
+      <category>Teacher Training</category>
+      <category>Education</category>
+      <description>You must get the work done, but the people who do it do not report to you. What research says about power without a title, and five simple things a school coordinator can try this week.</description>
+      <enclosure url="https://pcmadankumar.github.io/assets/blog/how-to-lead-people-who-dont-report-to-you/hero.jpg" length="80032" type="image/jpeg"/>
+      <media:content url="https://pcmadankumar.github.io/assets/blog/how-to-lead-people-who-dont-report-to-you/hero.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>From Rephrasing Emails to My Own AI Assistant</title>
       <link>https://pcmadankumar.github.io/blog/posts/from-rephrasing-emails-to-my-own-ai-assistant.html</link>
