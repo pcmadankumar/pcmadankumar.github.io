@@ -29,7 +29,7 @@
 
 **Hello, I'm Madan Kumar PC**
 
-Cambridge Programme Coordinator & Educational Consultant · The CAP Accredited Counsellor · AI, EdTech & Global Perspectives · 10+ Years in Education · 5 Years in IT
+Cambridge Programme Coordinator & Educational Consultant · CAP Accredited Counsellor · AI, EdTech & Global Perspectives · 10+ Years in Education · 5 Years in IT
 
 Passionate educator, career counsellor, and lifelong learner dedicated to empowering students and educators alike. I coordinate Cambridge academic programmes across campuses, mentor high school students toward their undergraduate futures, and run professional development workshops for teachers. With a background spanning IT consulting at Ernst & Young and Infosys to over a decade in education, I bring a unique bridge between technology and pedagogy.
 

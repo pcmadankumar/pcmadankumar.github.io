@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <script>/*theme-init*/(function(){var d=document.documentElement,t=null;d.classList.add('js');try{t=localStorage.getItem('mk-theme')}catch(e){}d.setAttribute('data-theme',t==='light'?'light':'dark')})();</script>
+  <script>/*theme-init*/(function(){var d=document.documentElement,t=null;d.classList.add('js');try{t=localStorage.getItem('mk-theme')}catch(e){}if(t!=='light'&&t!=='dark'){try{t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}catch(e){t='dark'}}d.setAttribute('data-theme',t)})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0d0d0d">
   <meta name="author" content="Madan Kumar PC">
@@ -132,6 +132,11 @@
 
         <!-- Gratitude -->
         <p class="proj-gratitude fade-up"><i class="fa-solid fa-heart" style="color: var(--color-gold);"></i> Every project here carries the fingerprints of three organisations that believed in me — Infosys, Ernst &amp; Young, and The Indian Public School — each one adding a layer that the next built upon, and together giving me the runway that made all of this possible.</p>
+
+        <!-- Filter buttons (25 Dec 2026): js/page-work-projects.js shows one section at a time -->
+        <div class="proj-filter" id="proj-filter" role="group" aria-label="Show projects by area">
+          <button type="button" data-group="all" data-slug="all" aria-pressed="true">All</button><button type="button" data-group="0" data-slug="teacher-training" aria-pressed="false">Teacher Training</button><button type="button" data-group="1" data-slug="research" aria-pressed="false">Research</button><button type="button" data-group="2" data-slug="career-guidance" aria-pressed="false">Career Guidance</button><button type="button" data-group="3" data-slug="personal-apps" aria-pressed="false">Personal Apps</button><button type="button" data-group="4" data-slug="role-apps" aria-pressed="false">Role Apps</button>
+        </div>
 
         <!-- ===== Teacher Professional Development Projects ===== -->
         <h2 class="cert-category fade-up">
@@ -607,5 +612,6 @@
   <script src="js/proj-gallery.js" defer></script>
 <script data-goatcounter="https://pcmadankumar.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+  <script src="js/page-work-projects.js"></script>
 </body>
 </html>

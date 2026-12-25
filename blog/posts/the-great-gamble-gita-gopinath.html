@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <script>/*theme-init*/(function(){var d=document.documentElement,t=null;d.classList.add('js');try{t=localStorage.getItem('mk-theme')}catch(e){}d.setAttribute('data-theme',t==='light'?'light':'dark')})();</script>
+  <script>/*theme-init*/(function(){var d=document.documentElement,t=null;d.classList.add('js');try{t=localStorage.getItem('mk-theme')}catch(e){}if(t!=='light'&&t!=='dark'){try{t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}catch(e){t='dark'}}d.setAttribute('data-theme',t)})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0d0d0d">
   <meta name="author" content="Madan Kumar PC">
@@ -143,7 +143,7 @@
 
       <div class="post-content">
 
-        <figure class="post-hero-image">
+        <figure class="post-hero-image post-hero-image--title-card">
           <picture><source type="image/webp" srcset="../../assets/blog/the-great-gamble-gita-gopinath/hero.webp"><img src="../../assets/blog/the-great-gamble-gita-gopinath/hero.jpg"
                alt="Two gold dice beside an open notebook, next to the title &quot;The Great Gamble, and the Quieter One in Our Classrooms&quot;."
                loading="eager" width="1376" height="768" decoding="async"></picture>

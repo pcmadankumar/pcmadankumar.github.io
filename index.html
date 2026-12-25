@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <script>/*theme-init*/(function(){var d=document.documentElement,t=null;d.classList.add('js');try{t=localStorage.getItem('mk-theme')}catch(e){}d.setAttribute('data-theme',t==='light'?'light':'dark')})();</script>
+  <script>/*theme-init*/(function(){var d=document.documentElement,t=null;d.classList.add('js');try{t=localStorage.getItem('mk-theme')}catch(e){}if(t!=='light'&&t!=='dark'){try{t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}catch(e){t='dark'}}d.setAttribute('data-theme',t)})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="CkhIvHQiwvfybTPuHpEAg6DX5Ofo2TZp2kCGlo9l9nY" />
   <meta name="theme-color" content="#0d0d0d">
@@ -167,18 +167,15 @@
           <p class="hero-greeting hero-kicker fade-up">Hello, I'm</p>
           <h1 class="hero-name fade-up">Madan Kumar PC</h1>
           <ul class="hero-title hero-roles fade-up">
-            <li>Cambridge Programme Coordinator &amp; Educational Consultant</li>
-            <li>The CAP Accredited Counsellor</li>
-            <li>AI, EdTech &amp; Global Perspectives</li>
-            <li>10+ Years in Education</li>
-            <li>5 Years in IT</li>
+            <li>Cambridge Programme Coordinator</li>
+            <li>CAP Accredited Counsellor</li>
+            <li>AI &amp; EdTech</li>
           </ul>
           <p class="hero-bio fade-up">
-            I spent five years in IT consulting at Ernst &amp; Young and Infosys — then moved into
-            education, where I coordinate Cambridge programmes across 3 Cambridge campuses (of 4), run exams as Exam Controller, and lead a
-            Future Pathways counselling team that has guided 500+ students toward their undergraduate futures.
-            I am part of the training team that takes 400+ staff through 50 hours of professional development a year, advise schools on AI and EdTech
-            adoption, and bring a practical bridge between technology and pedagogy to everything I do.
+            I spent five years in IT consulting at Ernst &amp; Young and Infosys before moving into education.
+            Today I coordinate Cambridge programmes across three campuses, run exams as Exam Controller, and lead a
+            Future Pathways counselling team that has guided 500+ students to university. I also help train 400+ staff
+            a year and advise schools on AI and EdTech, bringing technology and teaching together.
           </p>
           <div class="hero-cta fade-up">
             <a href="experience.html" class="btn btn-primary">
@@ -201,6 +198,11 @@
     </section>
 
     <!-- Stats Row -->
+    <!-- Jump links, phones only (25 Dec 2026) -->
+    <nav class="home-jump" aria-label="Jump to a section">
+      <a href="#start-here">Start here</a><a href="#about-me">About</a><a href="#home-products">Apps</a><a href="#home-resources">Resources</a><a href="#latest-blog">Blog</a>
+    </nav>
+
     <section class="stats">
       <div class="stats-grid container" data-stagger="100">
         <div class="stat-card metric-card fade-up">
@@ -260,7 +262,7 @@
     </section>
 
     <!-- About Section -->
-    <section class="section">
+    <section class="section" id="about-me">
       <div class="container">
         <div class="section-header fade-up">
           <h2 class="section-title">About Me</h2>

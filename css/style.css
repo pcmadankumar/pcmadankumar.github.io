@@ -3618,3 +3618,38 @@ main.page-content { overflow-x: clip; }
   opacity: 0.85;
 }
 .proj-meaning span[lang] { font-style: normal; margin-right: 2px; }
+
+
+/* ===== Phones: shorter pages (25 Dec 2026) ===== */
+.home-jump { display: none; }
+@media (max-width: 700px) {
+  .home-jump {
+    display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+    padding: 4px 16px 14px; margin: 0;
+  }
+  .home-jump::-webkit-scrollbar { display: none; }
+  .home-jump a {
+    flex: none; padding: 7px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+    color: var(--color-gold); border: 1px solid var(--color-border); background: var(--color-surface);
+    text-decoration: none; white-space: nowrap;
+  }
+  .section { padding: 56px 0; }
+  [id] { scroll-margin-top: calc(var(--nav-height) + 12px); }
+}
+
+/* Work Projects filter buttons (25 Dec 2026) */
+.proj-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; scroll-margin-top: calc(var(--nav-height) + 12px); }
+.proj-filter button {
+  font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; padding: 8px 16px; border-radius: 999px;
+  color: var(--color-white); background: var(--color-surface); border: 1px solid var(--color-border);
+}
+.proj-filter button:hover { border-color: var(--color-gold); }
+.proj-filter button[aria-pressed="true"] { background: var(--color-gold); color: var(--on-gold); border-color: var(--color-gold); }
+.proj-filter button:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+@media (max-width: 700px) {
+  .proj-filter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px 22px; padding: 0 16px; }
+  .proj-filter button { flex: none; }
+}
+
+/* hidden must win over display rules (25 Dec 2026) */
+[hidden] { display: none !important; }

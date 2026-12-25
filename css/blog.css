@@ -662,3 +662,6 @@
   color: var(--color-gold) !important;
   border-style: dashed !important;
 }
+
+/* Title-card hero images repeat the post title: keep them for cards and share previews, not on the post page (25 Dec 2026) */
+.post-hero-image--title-card { display: none; }
