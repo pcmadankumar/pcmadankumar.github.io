@@ -180,6 +180,12 @@
 
   <!-- ===== Blog Posts ===== -->
   <url>
+    <loc>https://pcmadankumar.github.io/blog/posts/what-job-did-you-hire-that-milkshake-for.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://pcmadankumar.github.io/blog/posts/how-to-lead-people-who-dont-report-to-you.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>yearly</changefreq>
