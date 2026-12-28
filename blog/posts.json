@@ -1,5 +1,22 @@
 [
   {
+    "id": "the-price-comes-first",
+    "title": "The Price Comes First: How IKEA, Toyota and Tata Worked Backwards",
+    "date": "2026-12-28",
+    "excerpt": "Most of us make a product and then set the price. Some companies set the price first. Here are three real stories, and how the same idea can help you plan for college.",
+    "tags": [
+      "Business Case Study",
+      "Career Counselling",
+      "Industry Insights",
+      "Students",
+      "Parents"
+    ],
+    "readTime": 4,
+    "image": "assets/blog/the-price-comes-first/hero.jpg",
+    "file": "posts/the-price-comes-first.html",
+    "category": "futurepathways"
+  },
+  {
     "id": "24-jams-or-6-which-table-sold-more",
     "title": "24 Jams or 6: Which Table Sold More?",
     "date": "2026-12-27",

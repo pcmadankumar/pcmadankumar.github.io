@@ -6,13 +6,28 @@
     <link>https://pcmadankumar.github.io/blog/</link>
     <description>Posts by Madan Kumar PC on Cambridge education, career guidance, AI and EdTech.</description>
     <language>en-IN</language>
-    <lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0530</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0530</lastBuildDate>
     <atom:link href="https://pcmadankumar.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://pcmadankumar.github.io/assets/og-image.jpg</url>
       <title>Madan Kumar PC: Blog</title>
       <link>https://pcmadankumar.github.io/blog/</link>
     </image>
+    <item>
+      <title>The Price Comes First: How IKEA, Toyota and Tata Worked Backwards</title>
+      <link>https://pcmadankumar.github.io/blog/posts/the-price-comes-first.html</link>
+      <guid isPermaLink="true">https://pcmadankumar.github.io/blog/posts/the-price-comes-first.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0530</pubDate>
+      <dc:creator>Madan Kumar PC</dc:creator>
+      <category>Business Case Study</category>
+      <category>Career Counselling</category>
+      <category>Industry Insights</category>
+      <category>Students</category>
+      <category>Parents</category>
+      <description>Most of us make a product and then set the price. Some companies set the price first. Here are three real stories, and how the same idea can help you plan for college.</description>
+      <enclosure url="https://pcmadankumar.github.io/assets/blog/the-price-comes-first/hero.jpg" length="93911" type="image/jpeg"/>
+      <media:content url="https://pcmadankumar.github.io/assets/blog/the-price-comes-first/hero.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>24 Jams or 6: Which Table Sold More?</title>
       <link>https://pcmadankumar.github.io/blog/posts/24-jams-or-6-which-table-sold-more.html</link>
