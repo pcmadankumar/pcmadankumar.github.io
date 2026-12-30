@@ -1,5 +1,22 @@
 [
   {
+    "id": "five-numbers-from-2026",
+    "title": "Five Numbers from 2026 That Every Teacher Should Know",
+    "date": "2026-12-30",
+    "excerpt": "One child in six is out of school. For every two teachers, the world needs one more. Five numbers from this year's UNESCO reports, in plain words, and what they ask of teachers, parents and students.",
+    "tags": [
+      "Education",
+      "Teacher Training",
+      "School Leadership",
+      "Students",
+      "Parents"
+    ],
+    "readTime": 5,
+    "image": "assets/blog/five-numbers-from-2026/hero.jpg",
+    "file": "posts/five-numbers-from-2026.html",
+    "category": "training"
+  },
+  {
     "id": "when-coke-tried-to-taste-like-pepsi",
     "title": "When Coke Tried to Taste Like Pepsi",
     "date": "2026-12-30",
