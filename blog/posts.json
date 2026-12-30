@@ -1,5 +1,22 @@
 [
   {
+    "id": "when-coke-tried-to-taste-like-pepsi",
+    "title": "When Coke Tried to Taste Like Pepsi",
+    "date": "2026-12-30",
+    "excerpt": "In 1985, Coca-Cola changed its famous taste to be more like its rival. The old taste was back in 79 days. Four true stories about copying others, and what students can learn before they choose a course.",
+    "tags": [
+      "Business Case Study",
+      "Career Counselling",
+      "Industry Insights",
+      "Students",
+      "Parents"
+    ],
+    "readTime": 5,
+    "image": "assets/blog/when-coke-tried-to-taste-like-pepsi/hero.jpg",
+    "file": "posts/when-coke-tried-to-taste-like-pepsi.html",
+    "category": "futurepathways"
+  },
+  {
     "id": "when-a-20-rupee-loss-is-really-a-profit",
     "title": "When a ₹20 Loss Is Really a Profit",
     "date": "2026-12-29",

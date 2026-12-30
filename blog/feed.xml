@@ -6,13 +6,28 @@
     <link>https://pcmadankumar.github.io/blog/</link>
     <description>Posts by Madan Kumar PC on Cambridge education, career guidance, AI and EdTech.</description>
     <language>en-IN</language>
-    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0530</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0530</lastBuildDate>
     <atom:link href="https://pcmadankumar.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://pcmadankumar.github.io/assets/og-image.jpg</url>
       <title>Madan Kumar PC: Blog</title>
       <link>https://pcmadankumar.github.io/blog/</link>
     </image>
+    <item>
+      <title>When Coke Tried to Taste Like Pepsi</title>
+      <link>https://pcmadankumar.github.io/blog/posts/when-coke-tried-to-taste-like-pepsi.html</link>
+      <guid isPermaLink="true">https://pcmadankumar.github.io/blog/posts/when-coke-tried-to-taste-like-pepsi.html</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0530</pubDate>
+      <dc:creator>Madan Kumar PC</dc:creator>
+      <category>Business Case Study</category>
+      <category>Career Counselling</category>
+      <category>Industry Insights</category>
+      <category>Students</category>
+      <category>Parents</category>
+      <description>In 1985, Coca-Cola changed its famous taste to be more like its rival. The old taste was back in 79 days. Four true stories about copying others, and what students can learn before they choose a course.</description>
+      <enclosure url="https://pcmadankumar.github.io/assets/blog/when-coke-tried-to-taste-like-pepsi/hero.jpg" length="63939" type="image/jpeg"/>
+      <media:content url="https://pcmadankumar.github.io/assets/blog/when-coke-tried-to-taste-like-pepsi/hero.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>When a ₹20 Loss Is Really a Profit</title>
       <link>https://pcmadankumar.github.io/blog/posts/when-a-20-rupee-loss-is-really-a-profit.html</link>
