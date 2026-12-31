@@ -1,5 +1,23 @@
 [
   {
+    "id": "the-thermostat-in-your-head",
+    "title": "The Thermostat in Your Head",
+    "date": "2027-01-01",
+    "excerpt": "A face surgeon saw that some patients felt the same even after their face changed. His answer explains why New Year promises fade, and gives one small way to make a change stay.",
+    "tags": [
+      "Pick, Learn and Share",
+      "Mindset",
+      "Personal Growth",
+      "Self-Development",
+      "Students",
+      "Parents"
+    ],
+    "readTime": 6,
+    "image": "assets/blog/the-thermostat-in-your-head/hero.jpg",
+    "file": "posts/the-thermostat-in-your-head.html",
+    "category": "mindset"
+  },
+  {
     "id": "thank-you-2026",
     "title": "Thank You, 2026",
     "date": "2026-12-31",
