@@ -1,5 +1,22 @@
 [
   {
+    "id": "why-do-we-say-yes-so-fast",
+    "title": "Why Do We Say Yes So Fast?",
+    "date": "2026-12-31",
+    "excerpt": "A high price, a free gift and a small first step. Three quiet pushes that make us say yes before we think, and how students and parents can slow down before they pay for a college seat.",
+    "tags": [
+      "Business Case Study",
+      "Career Counselling",
+      "Industry Insights",
+      "Students",
+      "Parents"
+    ],
+    "readTime": 5,
+    "image": "assets/blog/why-do-we-say-yes-so-fast/hero.jpg",
+    "file": "posts/why-do-we-say-yes-so-fast.html",
+    "category": "futurepathways"
+  },
+  {
     "id": "five-numbers-from-2026",
     "title": "Five Numbers from 2026 That Every Teacher Should Know",
     "date": "2026-12-30",
