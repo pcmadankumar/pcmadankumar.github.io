@@ -35,6 +35,18 @@ if /i not "!BRANCH!"=="main" (
 echo  Getting the latest version from GitHub...
 git pull --rebase --autostash origin main
 if errorlevel 1 goto :pullfailed
+:: The pull can succeed and still leave half-merged files when unsaved work here clashes.
+git ls-files -u | findstr "." >nul
+if not errorlevel 1 (
+    echo.
+    echo  Your unpublished changes here clash with newer changes from GitHub,
+    echo  so nothing was published. These files need sorting out:
+    echo.
+    git diff --name-only --diff-filter=U
+    echo.
+    echo  Your own changes are also kept safe in "git stash". Ask Claude Code to sort it out.
+    pause & exit /b 1
+)
 echo  [OK] Up to date with GitHub.
 echo.
 
@@ -51,6 +63,21 @@ echo.
 
 :: ---- 3. Commit and publish ----
 git add -A
+:: Stop if the look from before 31 Dec 2026 has come back. Update these two checks at the next redesign.
+git grep -l --cached -F "family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk" -- "*.html"
+if not errorlevel 1 (
+    echo.
+    echo  The old design is back in the files listed above, so nothing was published.
+    echo  Ask Claude Code to bring them up to the Lilac Road look, then run this again.
+    pause & exit /b 1
+)
+git grep -q --cached -F "Bricolage" -- css/theme.css
+if errorlevel 1 (
+    echo.
+    echo  The Lilac Road design is missing from this folder, so nothing was published.
+    echo  Ask Claude Code to bring it back from GitHub, then run this again.
+    pause & exit /b 1
+)
 git diff --cached --quiet
 if not errorlevel 1 (
     echo  Nothing new to publish. The live site already matches this folder.
