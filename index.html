@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <script>/*theme-init*/(function(){var d=document.documentElement,t=null;d.classList.add('js');try{t=localStorage.getItem('mk-theme')}catch(e){}if(t!=='light'&&t!=='dark'){try{t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}catch(e){t='dark'}}d.setAttribute('data-theme',t)})();</script>
+  <script>/*theme-init*/(function(){var d=document.documentElement,t=null;d.classList.add('js');try{t=localStorage.getItem('mk-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='light'}d.setAttribute('data-theme',t)})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="CkhIvHQiwvfybTPuHpEAg6DX5Ofo2TZp2kCGlo9l9nY" />
   <meta name="theme-color" content="#0d0d0d">
@@ -25,13 +25,13 @@
   <meta name="twitter:description" content="Cambridge Programme Coordinator, CAP Accredited Career Counsellor and EdTech advocate in Tamil Nadu, India, with 15+ years across education and IT.">
   <meta name="twitter:image" content="https://pcmadankumar.github.io/assets/og-image.jpg">
   <title>Madan Kumar PC: Cambridge Coordinator &amp; Career Counsellor</title>
-  <link rel="alternate" type="application/rss+xml" title="Madan Kumar PC: Blog" href="https://pcmadankumar.github.io/blog/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Madan Kumar PC: Blog" href="https://pcmadankumar.github.io/blog/feed.xml">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/icons.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="alternate" type="text/plain" href="llms.txt" />
   <link rel="alternate" type="text/plain" href="humans.txt" />
   <link rel="alternate" type="text/markdown" href="index.md" />
@@ -89,7 +89,8 @@
       "https://github.com/pcmadankumar"
     ]
   }
-  </script>
+  </script>
+
   <link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
@@ -200,7 +201,7 @@
     <!-- Stats Row -->
     <!-- Jump links, phones only (25 Dec 2026) -->
     <nav class="home-jump" aria-label="Jump to a section">
-      <a href="#start-here">Start here</a><a href="#about-me">About</a><a href="#home-products">Apps</a><a href="#home-resources">Resources</a><a href="#latest-blog">Blog</a>
+      <a href="#road-so-far">Career</a><a href="#start-here">Start here</a><a href="#about-me">About</a><a href="#home-products">Apps</a><a href="#home-resources">Resources</a><a href="#latest-blog">Blog</a>
     </nav>
 
     <section class="stats">
@@ -222,11 +223,37 @@
           <div class="stat-label">Campuses</div>
         </div>
       </div>
-      <div class="stats-quote-row fade-up">
+    </section>
+
+
+    <!-- The road so far: winding work timeline (Lilac Road, 31 Dec 2026; js/road.js) -->
+    <section class="section road-section" id="road-so-far">
+      <div class="container">
+        <div class="section-header road-head">
+          <h2 class="section-title">The road so far</h2>
+          <p class="section-subtitle">From IT consulting to Cambridge schools, newest at the top.</p>
+        </div>
+        <ol class="road" aria-label="Work experience, newest first">
+          <li class="road-stop"><div class="road-card"><span class="road-year">2025</span><h3 class="road-role">ISP Futures Coordinator</h3><p class="road-where">International Schools Partnership · Jun 2025 to now</p></div></li>
+          <li class="road-stop"><div class="road-card"><span class="road-year">2024</span><h3 class="road-role">Professional Development Coordinator</h3><p class="road-where">TIPS Learning &amp; Research Institute · Mar 2024 to now</p></div></li>
+          <li class="road-stop"><div class="road-card"><span class="road-year">2024</span><h3 class="road-role">Cambridge Implementation Coordinator, HQ</h3><p class="road-where">The Indian Public School · Feb 2024 to now</p></div></li>
+          <li class="road-stop"><div class="road-card"><span class="road-year">2021</span><h3 class="road-role">Exam Controller, Cambridge Examinations</h3><p class="road-where">Exam Officer from June 2018 · Jul 2021 to now</p></div></li>
+          <li class="road-stop"><div class="road-card"><span class="road-year">2020</span><h3 class="road-role">Future Pathways (FP) Coordinator</h3><p class="road-where">All four campuses · Nov 2020 to now</p></div></li>
+          <li class="road-stop"><div class="road-card"><span class="road-year">2018</span><h3 class="road-role">Global Perspectives Facilitator and Exam Officer</h3><p class="road-where">Cambridge International · Mar 2018 to Nov 2020</p></div></li>
+          <li class="road-stop"><div class="road-card"><span class="road-year">2015</span><h3 class="road-role">Computer Science Facilitator and Subject Matter Expert</h3><p class="road-where">Cambridge curriculum · Dec 2015 to Mar 2018</p></div></li>
+          <li class="road-stop"><div class="road-card"><span class="road-year">2014</span><h3 class="road-role">Senior Consultant, Team Lead</h3><p class="road-where">EY Global Consulting · Sep 2014 to Nov 2015</p></div></li>
+          <li class="road-stop"><div class="road-card"><span class="road-year">2011</span><h3 class="road-role">System Engineer to Senior Systems Engineer</h3><p class="road-where">Infosys and Infosys BPM · Feb 2011 to Sep 2014</p></div></li>
+        </ol>
+        <p class="road-more"><a href="experience.html">Read the full record</a></p>
+      </div>
+    </section>
+
+    <section class="home-quote" aria-label="A favourite quote">
+        <div class="stats-quote-row fade-up">
         <i class="fa-solid fa-quote-left"></i>
         <div>
           <p>"The illiterate of the 21st century will not be those who cannot read and write, but those who cannot learn, unlearn, and relearn."</p>
-          <span>— Alvin Toffler</span>
+          <span>Alvin Toffler</span>
         </div>
       </div>
     </section>
@@ -411,7 +438,8 @@
         <a href="https://www.linkedin.com/in/madankumarpc" target="_blank" rel="noopener" class="footer-link">
           <i class="fa-brands fa-linkedin"></i> Connect on LinkedIn
         </a>
-        <nav class="footer-nav" aria-label="Quick links"><a href="./resources.html" class="footer-nav-link">Resources</a><span class="footer-nav-sep">·</span><a href="./blog/index.html" class="footer-nav-link">Blog</a><span class="footer-nav-sep">·</span><a href="https://pcmadankumar.github.io/blog/feed.xml" class="footer-nav-link" title="Follow the blog in a feed reader"><i class="fa-solid fa-rss" aria-hidden="true"></i> RSS</a><span class="footer-nav-sep">·</span><a href="./contact.html" class="footer-nav-link">Contact</a><span class="footer-nav-sep">·</span><a href="https://growthaxiscareers.github.io/" target="_blank" rel="noopener" class="footer-nav-link"><svg class="gac-mark" viewBox="0 0 40 40" width="16" height="16" aria-hidden="true"><path d="M6 33h28" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" opacity=".55"/><rect x="8" y="23" width="7" height="7" rx="2" fill="#5ee7ff" opacity=".7"/><rect x="17" y="17" width="7" height="13" rx="2" fill="#818cf8"/><rect x="26" y="11" width="7" height="19" rx="2" fill="#a78bfa"/><circle cx="29.5" cy="5.5" r="3" fill="#a78bfa"/></svg>Growth Axis Careers ↗</a><span class="footer-nav-sep">·</span><a href="https://www.tlriindia.com/" target="_blank" rel="noopener" class="footer-nav-link">TLRI ↗</a><span class="footer-nav-sep">·</span><a href="https://www.instagram.com/pcmadankumar/" target="_blank" rel="noopener" class="footer-nav-link">Instagram</a><span class="footer-nav-sep">·</span><a href="https://github.com/pcmadankumar" target="_blank" rel="noopener" class="footer-nav-link">GitHub</a><span class="footer-nav-sep">·</span><a href="./terms.html" class="footer-nav-link">Terms</a><span class="footer-nav-sep">·</span><a href="./privacy.html" class="footer-nav-link">Privacy</a><span class="footer-nav-sep">·</span><a href="./refund-policy.html" class="footer-nav-link">Refunds</a></nav>
+        <nav class="footer-nav" aria-label="Quick links"><a href="./resources.html" class="footer-nav-link">Resources</a><span class="footer-nav-sep">·</span><a href="./blog/index.html" class="footer-nav-link">Blog</a><span class="footer-nav-sep">·</span><a href="https://pcmadankumar.github.io/blog/feed.xml" class="footer-nav-link" title="Follow the blog in a feed reader"><i class="fa-solid fa-rss" aria-hidden="true"></i> RSS</a><span class="footer-nav-sep">·</span><a href="./contact.html" class="footer-nav-link">Contact</a><span class="footer-nav-sep">·</span><a href="https://growthaxiscareers.github.io/" target="_blank" rel="noopener" class="footer-nav-link"><svg class="gac-mark" viewBox="0 0 40 40" width="16" height="16" aria-hidden="true"><path d="M6 33h28" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" opacity=".55"/><rect x="8" y="23" width="7" height="7" rx="2" fill="#5ee7ff" opacity=".7"/><rect x="17" y="17" width="7" height="13" rx="2" fill="#818cf8"/><rect x="26" y="11" width="7" height="19" rx="2" fill="#a78bfa"/><circle cx="29.5" cy="5.5" r="3" fill="#a78bfa"/></svg>Growth Axis Careers ↗</a><span class="footer-nav-sep">·</span><a href="https://www.tlriindia.com/" target="_blank" rel="noopener" class="footer-nav-link">TLRI ↗</a><span class="footer-nav-sep">·</span><a href="https://www.instagram.com/pcmadankumar/" target="_blank" rel="noopener" class="footer-nav-link">Instagram</a><span class="footer-nav-sep">·</span><a href="https://github.com/pcmadankumar" target="_blank" rel="noopener" class="footer-nav-link">GitHub</a><span class="footer-nav-sep">·</span><a href="./terms.html" class="footer-nav-link">Terms</a><span class="footer-nav-sep">·</span><a href="./privacy.html" class="footer-nav-link">Privacy</a><span class="footer-nav-sep">·</span><a href="./refund-policy.html" class="footer-nav-link">Refunds</a></nav>
+
       </div>
       <p class="footer-quote">
         <span class="footer-quote-text"></span>
@@ -423,6 +451,7 @@
   <script src="js/nav.js"></script>
   <script src="js/main.js"></script>
   <script src="js/page-home.js"></script>
+  <script src="js/road.js"></script>
 <script data-goatcounter="https://pcmadankumar.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>
