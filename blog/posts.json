@@ -1,5 +1,21 @@
 [
   {
+    "id": "thank-you-2026",
+    "title": "Thank You, 2026",
+    "date": "2026-12-31",
+    "excerpt": "On the last day of the year, a short note of thanks for the learning, the people, the hard days and the doors that opened and closed.",
+    "tags": [
+      "Pick, Learn and Share",
+      "Personal Growth",
+      "Mindset",
+      "Self-Development"
+    ],
+    "readTime": 2,
+    "image": "assets/blog/thank-you-2026/hero.jpg",
+    "file": "posts/thank-you-2026.html",
+    "category": "mindset"
+  },
+  {
     "id": "why-do-we-say-yes-so-fast",
     "title": "Why Do We Say Yes So Fast?",
     "date": "2026-12-31",

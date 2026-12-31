@@ -180,6 +180,12 @@
 
   <!-- ===== Blog Posts ===== -->
   <url>
+    <loc>https://pcmadankumar.github.io/blog/posts/thank-you-2026.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://pcmadankumar.github.io/blog/posts/why-do-we-say-yes-so-fast.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>yearly</changefreq>
