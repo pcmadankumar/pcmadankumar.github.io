@@ -6,13 +6,29 @@
     <link>https://pcmadankumar.github.io/blog/</link>
     <description>Posts by Madan Kumar PC on Cambridge education, career guidance, AI and EdTech.</description>
     <language>en-IN</language>
-    <lastBuildDate>Fri, 01 Jan 2027 00:00:00 +0530</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 00:00:00 +0530</lastBuildDate>
     <atom:link href="https://pcmadankumar.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://pcmadankumar.github.io/assets/og-image.jpg</url>
       <title>Madan Kumar PC: Blog</title>
       <link>https://pcmadankumar.github.io/blog/</link>
     </image>
+    <item>
+      <title>Who Told You That?</title>
+      <link>https://pcmadankumar.github.io/blog/posts/who-told-you-that.html</link>
+      <guid isPermaLink="true">https://pcmadankumar.github.io/blog/posts/who-told-you-that.html</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 +0530</pubDate>
+      <dc:creator>Madan Kumar PC</dc:creator>
+      <category>Pick, Learn and Share</category>
+      <category>Mindset</category>
+      <category>Personal Growth</category>
+      <category>Self-Development</category>
+      <category>Students</category>
+      <category>Parents</category>
+      <description>We carry beliefs about ourselves that someone handed to us long ago. Four small ideas for questioning one of them, and why you should wait at least 21 days before you judge the change.</description>
+      <enclosure url="https://pcmadankumar.github.io/assets/blog/who-told-you-that/hero.jpg" length="61935" type="image/jpeg"/>
+      <media:content url="https://pcmadankumar.github.io/assets/blog/who-told-you-that/hero.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>The Thermostat in Your Head</title>
       <link>https://pcmadankumar.github.io/blog/posts/the-thermostat-in-your-head.html</link>

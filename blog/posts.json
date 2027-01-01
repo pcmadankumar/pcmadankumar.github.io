@@ -1,5 +1,23 @@
 [
   {
+    "id": "who-told-you-that",
+    "title": "Who Told You That?",
+    "date": "2027-01-02",
+    "excerpt": "We carry beliefs about ourselves that someone handed to us long ago. Four small ideas for questioning one of them, and why you should wait at least 21 days before you judge the change.",
+    "tags": [
+      "Pick, Learn and Share",
+      "Mindset",
+      "Personal Growth",
+      "Self-Development",
+      "Students",
+      "Parents"
+    ],
+    "readTime": 5,
+    "image": "assets/blog/who-told-you-that/hero.jpg",
+    "file": "posts/who-told-you-that.html",
+    "category": "mindset"
+  },
+  {
     "id": "the-thermostat-in-your-head",
     "title": "The Thermostat in Your Head",
     "date": "2027-01-01",
